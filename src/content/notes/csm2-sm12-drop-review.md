@@ -98,6 +98,43 @@ CSM1에서 SC#1이 정지하면 SM#1 허가는 SM#1 인덱스를 보고, SM#2 �
 
 </div>
 
+## 5. 1호기·2호기 같은 만재 조건 비교
+
+1호기와 2호기 PLC에 **같은 구성의 8점 Trend를 각각 2개** 만든다. 호기당 16펜이다. 먼저 SM#2를 비교한다. SM#1도 비교할 때는 첫 번째 Trend만 위의 SM#1 Gate 동작 8점으로 바꾸고 차례 비교 8점은 그대로 쓴다. 모든 펜은 **디지털 BOOL**이다. 2호기에서 태그 이름이 다르면 같은 역할의 태그와 입력 극성을 확인해 넣는다.
+
+<div class="note-identifier-table" tabindex="0" role="region" aria-label="1호기 2호기 비교 Trend 태그 16점, 좌우 스크롤 가능">
+
+| 펜 | Trend A · SM#2 Gate 동작 | Trend B · 양쪽 Drop 차례 |
+| --- | --- | --- |
+| 1 | `Program:Stripping_Machine_2.i_copper_not_dropped` | `f_sheet_at_transfer_latch` |
+| 2 | `Program:Stripping_Machine_2.f_copper_on_pinch_roll` | `Program:Sheet_Conveyor_1.interlock_stopped` |
+| 3 | `Program:Stripping_Machine_2.f_copper_dropped` | `Program:Sheet_Conveyor_1.f_indexed_for_sm1` |
+| 4 | `Program:Stripping_Machine_2.State_Discharge_002.X` | `Program:Sheet_Conveyor_1.i_sheet_not_at_sm2` |
+| 5 | `Program:Stripping_Machine_2.State_Open_Gate_002.X` | `z_permit_sc1_sm1_drop` |
+| 6 | `Program:Stripping_Machine_2.var_cmd_gate_open` | `z_permit_sc1_sm2_drop` |
+| 7 | `Program:Stripping_Machine_2.o_gate_open` | `Program:Stripping_Machine_1.o_gate_open` |
+| 8 | `Program:Stripping_Machine_2.i_gate_opened` | `Program:Stripping_Machine_2.o_gate_open` |
+
+</div>
+
+| 기록할 때 | 맞춰 볼 조건 |
+| --- | --- |
+| 조업 상태 | 두 호기 모두 자동 운전에서 SC#1 만재, 두 SM 상부 Gate에 동판 대기, Robot #3가 동판을 든 채 대기한 구간을 고른다. 취출 위치 점유 래치만으로 전 구간 만재를 판단하지 않는다. |
+| 비교 시작점 | 만재 구간에 들어가 `f_sheet_at_transfer_latch=1`과 `interlock_stopped=1`이 처음 함께 유지되는 시점을 각 로그에서 기준으로 잡는다. 1호기에서 Gate 출력이 없어도 같은 기준으로 비교할 수 있다. |
+| 기록 방법 | 두 호기의 샘플 주기를 같게 설정하고 정체 전부터 기록한다. 같은 호기에서 A·B를 함께 실행한다. 한 샘플에 같이 찍힌 신호의 선후나 샘플 사이에 빠질 수 있는 짧은 펄스는 판정을 보류한다. |
+
+<div class="note-identifier-table" tabindex="0" role="region" aria-label="1호기 2호기 Trend 판정 기준, 좌우 스크롤 가능">
+
+| 2호기에서 먼저 달라진 신호 | 1호기와 비교한 판정 |
+| --- | --- |
+| 두 호기 모두 하단 감지가 계속 `0`인데, 2호기에서만 Pinch Roll이 `1`이고 Drop 확인이 `0`인 채 배출 Step이 켜진다. | 하단은 계속 감지됐지만 Pinch Roll 조건 때문에 2호기에서 Drop 확인이 완료되지 않은 경로와 일치한다. Pinch Roll이 두 호기 모두 `0`이면 하단 입력의 순간 해제와 타이머 누적값 `.ACC`를 대조한다. |
+| 2호기만 SM#1 인덱스가 `1`인 동안 SM#2 빈자리 입력이 `1`이 되고, SM#2 허가와 Open 출력이 뒤따른다. | 같은 인덱스에서 2호기만 SM#2에 Drop 허가가 생겼다. 빈자리 입력이 실제 동판 위치와 일치하는지 확인한다. |
+| 2호기에서 배출 Step이 먼저 켜지고, 그 뒤 하단 감지가 들어온 상태에서 Open Step이 켜진다. | 하단 점유가 들어오기 전에 2호기가 배출에 진입한 경우다. 양쪽 배출 Step이 처음 켜진 시각을 비교한다. |
+| 하단과 Drop 확인이 두 호기 모두 같고, 2호기만 Open Step보다 먼저 Open 명령이 켜진다. | SM#2 Drop 허가와 HMI 입력 Trend를 추가해 Manual·Gate Open·Auto Manual Retry 입력을 비교한다. |
+| 2호기에서 개방 위치 입력이 바뀌는데 Open 출력 상승 기록이 없다. | 짧은 출력 펄스가 빠졌는지 다시 보고, 충분한 선행 기록에도 차이가 남으면 출력 모듈과 실물 개방 신호를 대조한다. |
+
+</div>
+
 ## 해결방안
 
 CSM2 원본과 Trend에서 같은 경로가 확인되면 아래 순서로 검토한다.
