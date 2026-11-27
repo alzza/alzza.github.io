@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CSM#2 SM#1·SM#2 Drop 이상 점검. Studio 5000 Trend 태그, 1·2호기 비교와 해결방안.">
+  <meta name="theme-color" content="#142c28">
+  <link rel="canonical" href="https://alzza.github.io/notes/csm2-sm12-drop-review.html">
+  <title>csm#2 sm#1,2 drop 문제 검토 · alzza</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper:#f5f4ee; --sheet:#fffefa; --ink:#172b29; --muted:#4c605b;
+      --line:#ccd6d0; --soft:#edf3ee; --accent:#8b3d20; --accent-soft:#fae9dd;
+      --hero:#142c28; --hero-ink:#f9f6ec; --hero-muted:#bed2c7; --hero-line:#41615a;
+      --focus:#b05028; --sans:"Aptos","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    }
+    *,*::before,*::after {box-sizing:border-box}
+    html {scroll-padding-top:5.25rem}
+    body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+    .wrap {width:min(1040px,calc(100% - 48px));margin-inline:auto}
+    a {color:inherit;text-underline-offset:.22em}
+    :focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+    p {margin:0 0 1rem}
+    .skip {position:absolute;left:12px;top:8px;transform:translateY(-150%);padding:8px 12px;background:var(--sheet);z-index:10}
+    .skip:focus {transform:none}
+    .top,.mast {background:var(--hero);color:var(--hero-ink)}
+    .top .wrap {display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:58px;border-bottom:1px solid var(--hero-line)}
+    .back {font-size:14px;font-weight:700;text-decoration:none}
+    .back:hover {text-decoration:underline}
+    .top time {font:13px var(--mono);color:var(--hero-muted)}
+    .mast .wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,345px);gap:clamp(24px,6vw,80px);align-items:center;padding-block:54px 52px}
+    h1 {font-size:clamp(40px,6vw,72px);line-height:1.07;letter-spacing:-.065em;margin:0 0 21px;font-weight:800}
+    h1 .machine {display:block;color:#f1ba99;font-size:.67em;letter-spacing:-.05em;margin-bottom:.12em}
+    .mast .lead {font-size:clamp(16px,2vw,20px);color:var(--hero-muted);max-width:34em;margin:0}
+    .setup {margin:0;padding:17px 0 0;border-top:2px solid #edac85}
+    .setup figcaption {font-weight:750;margin-bottom:12px}
+    .setup dl {margin:0}
+    .setup dl div {display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;border-top:1px solid var(--hero-line);padding:8px 0;color:var(--hero-muted)}
+    .setup dt {font-size:14px}
+    .setup dd {margin:0;color:var(--hero-ink);font:700 15px var(--mono);white-space:nowrap}
+    .jump {position:sticky;top:0;z-index:2;background:var(--sheet);border-bottom:1px solid var(--line)}
+    .jump .wrap {display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-block:7px}
+    .jump a {display:block;flex:none;padding:7px 12px;white-space:nowrap;font-size:14px;font-weight:700;text-decoration:none;border-radius:4px}
+    .jump a:hover {background:var(--soft)}
+    .jump .primary {background:var(--accent-soft);color:var(--accent)}
+    .jump .primary:hover {text-decoration:underline}
+    main {padding-block:31px 64px}
+    .note {border-left:4px solid var(--accent);background:var(--accent-soft);padding:15px 18px}
+    .note strong {color:var(--accent)}
+    .section {padding-block:32px;border-bottom:1px solid var(--line)}
+    .section:last-child {border-bottom:0}
+    .section h2 {font-size:clamp(23px,3.2vw,34px);line-height:1.3;letter-spacing:-.035em;margin:0 0 14px}
+    .section > p {color:var(--muted)}
+    h3 {margin:24px 0 10px;font-size:17px;letter-spacing:-.01em}
+    .table-scroll {max-width:100%;overflow-x:auto;margin-block:14px 20px;background:var(--sheet);border:1px solid var(--line);border-radius:5px;scrollbar-color:var(--accent) var(--soft)}
+    .table-scroll:last-child {margin-bottom:0}
+    table {border-collapse:collapse;width:100%;font-size:14px;line-height:1.63;text-align:left}
+    th,td {padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}
+    th {background:var(--soft);font-weight:750;color:var(--ink)}
+    tbody tr:last-child td {border-bottom:0}
+    .tag-table {min-width:650px}
+    [data-copy-columns] th:first-child,[data-copy-columns] td:first-child {white-space:nowrap;width:1%}
+    [data-copy-columns] td:first-child {font-weight:650;color:var(--muted);font-size:12px;vertical-align:middle}
+    .tag-table tbody tr:nth-child(even),.reading-table tbody tr:nth-child(even) {background:color-mix(in srgb,var(--soft) 56%,var(--sheet))}
+    .reading-table td:first-child {font-weight:650}
+    code {font: .9em var(--mono);color:var(--accent);font-weight:600}
+    .tag-table code {white-space:nowrap;overflow-wrap:normal}
+    .copy-row {display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 -4px}
+    .copy-row button {background:var(--sheet);border:1px solid var(--line);color:var(--ink);font:700 13px var(--sans);cursor:pointer;border-radius:4px;min-height:38px;padding:7px 11px}
+    .copy-row button:hover {border-color:var(--accent);color:var(--accent)}
+    .copy-status:not(:empty) {color:var(--muted);font-size:13px;align-self:center;margin-left:5px}
+    footer {border-top:1px solid var(--line);padding-block:23px 32px;color:var(--muted);font-size:14px}
+    footer .wrap {display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media (max-width:640px) {
+      .wrap {width:calc(100% - 28px)}
+      .mast .wrap {grid-template-columns:1fr;padding-block:35px 27px;gap:26px}
+      .top .wrap {min-height:50px}
+      .jump .wrap {gap:3px}
+      .jump a {padding-inline:9px;font-size:13px}
+      main {padding-block:23px 38px}
+      .section {padding-block:24px}
+      th,td {padding:9px 11px}
+      .reading-table {min-width:450px}
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        color-scheme:dark;
+        --paper:#101c1a; --sheet:#192923; --ink:#eef2e9; --muted:#b5c8bd;
+        --line:#3d534b; --soft:#283d34; --accent:#ffc09d; --accent-soft:#422d24;
+        --focus:#f6a77f;
+      }
+    }
+    @media print {
+      :root {color-scheme:light;--paper:#fff;--sheet:#fff;--ink:#111;--muted:#333;--line:#bbb;--soft:#eee;--accent:#682f18;--accent-soft:#fff}
+      .top,.jump,.copy-row,.setup,footer {display:none}
+      .mast {background:#fff;color:#111}
+      .mast .wrap {display:block;padding-block:12px}
+      .mast h1,.mast h1 .machine,.mast .lead {color:#111}
+      .wrap {width:100%}
+      .section {break-inside:auto}
+      .table-scroll {overflow:visible}
+      .tag-table,.reading-table {min-width:0}
+      .tag-table code {white-space:normal;overflow-wrap:anywhere}
+      tr {break-inside:avoid}
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="/notes/">← 노트 목록</a>
+      <time datetime="2026-11-27">2026.11.27</time>
+    </div>
+  </header>
+  <div class="mast">
+    <div class="wrap">
+      <div>
+        <h1><span class="machine">csm#2 sm#1,2</span> drop 문제 검토</h1>
+        <p class="lead">SC#1이 만재일 때 어느 SM에 Drop 허가가 들어왔고, 하단 센서가 감지 중인데도 Gate가 왜 열렸는지 확인합니다.</p>
+      </div>
+      <figure class="setup">
+        <figcaption>1호기·2호기 비교 구성</figcaption>
+        <dl>
+          <div><dt>SM#2 Gate 동작</dt><dd>8점</dd></div>
+          <div><dt>양쪽 Drop 차례</dt><dd>8점</dd></div>
+          <div><dt>호기당 합계</dt><dd>16점 · BOOL</dd></div>
+        </dl>
+      </figure>
+    </div>
+  </div>
+  <nav class="jump" aria-label="본문 목차">
+    <div class="wrap">
+      <a class="primary" href="#machine-comparison">1·2호기 비교</a>
+      <a href="#trend-sets">Trend 구성</a>
+      <a href="#gate-motion">Gate 동작</a>
+      <a href="#drop-permit">Drop 허가</a>
+      <a href="#conveyor-robot">SC#1·Robot #3</a>
+      <a href="#drop-turn">차례 확인</a>
+      <a href="#solutions">해결방안</a>
+      <a href="#timer">타이머</a>
+    </div>
+  </nav>
+  <main id="main" class="wrap">
+<p class="note"><strong>SC#1 다음 기동이 막히는 조건</strong>은 취출 위치 점유 래치가 켜져 있거나 Robot #3의 취출 구간 이탈이 확인되지 않은 경우다. SM#2 자동 Gate 출력은 SC#1 Drop 허가가 꺼져 있으면 차단된다.</p>
+
+<section class="section" id="trend-sets">
+<h2>8점 Trend 구성</h2>
+<div aria-label="8점 Trend 구성 표 1, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0"><table class="reading-table">
+<thead>
+<tr>
+<th scope="col">확인 범위</th>
+<th scope="col">만들 Trend</th>
+<th scope="col">합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM#2 먼저</td>
+<td>SM#2 Gate 동작 1개, SM#2 Drop 허가 1개, SC#1·Robot #3 공통 1개</td>
+<td><strong>3개 / 24펜</strong></td>
+</tr>
+<tr>
+<td>SM#1·SM#2 동시</td>
+<td>SM#1 2개, SM#2 2개, SC#1·Robot #3 공통 1개</td>
+<td><strong>5개 / 40펜</strong></td>
+</tr>
+<tr>
+<td>양쪽 차례까지 동시 비교</td>
+<td>기본 5개에 차례 비교 공통 1개를 추가</td>
+<td><strong>6개 / 48펜</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>표의 SM#1·SM#2 열은 각각 별도 디지털 Trend로 등록한다. 기본 구성의 아날로그 입출력은 0점이다. 태그명과 확인값은 <strong>CSM1 기준</strong>이며, CSM2 Online에서 대응 태그와 극성을 대조한다.</p>
+</section>
+
+<section class="section" id="gate-motion">
+<h2>1. Gate 동작 (SM별 8점)</h2>
+<div aria-label="SM별 Gate 동작 태그, 좌우 스크롤 가능" class="table-scroll" data-copy-columns="SM#1 Gate|SM#2 Gate" role="region" tabindex="0">
+<table class="tag-table">
+<thead>
+<tr>
+<th scope="col">펜 / 형식</th>
+<th scope="col">SM#1 태그</th>
+<th scope="col">SM#2 태그</th>
+<th scope="col">확인값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.i_copper_not_dropped</code></td>
+<td><code>Program:Stripping_Machine_2.i_copper_not_dropped</code></td>
+<td><code>0</code>이면 하단 전기동 감지</td>
+</tr>
+<tr>
+<td>2 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.f_copper_on_pinch_roll</code></td>
+<td><code>Program:Stripping_Machine_2.f_copper_on_pinch_roll</code></td>
+<td><code>1</code>이면 Pinch Roll 감지</td>
+</tr>
+<tr>
+<td>3 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.f_copper_dropped</code></td>
+<td><code>Program:Stripping_Machine_2.f_copper_dropped</code></td>
+<td><code>1</code>이면 Drop 확인 완료</td>
+</tr>
+<tr>
+<td>4 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.State_Discharge_001.X</code></td>
+<td><code>Program:Stripping_Machine_2.State_Discharge_002.X</code></td>
+<td><code>1</code> = 자동 배출 Step 활성</td>
+</tr>
+<tr>
+<td>5 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.State_Open_Gate_002.X</code></td>
+<td><code>Program:Stripping_Machine_2.State_Open_Gate_002.X</code></td>
+<td><code>1</code> = Open Step 활성</td>
+</tr>
+<tr>
+<td>6 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.var_cmd_gate_open</code></td>
+<td><code>Program:Stripping_Machine_2.var_cmd_gate_open</code></td>
+<td><code>1</code> = Open 명령</td>
+</tr>
+<tr>
+<td>7 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.o_gate_open</code></td>
+<td><code>Program:Stripping_Machine_2.o_gate_open</code></td>
+<td><code>1</code> = PLC Open 출력</td>
+</tr>
+<tr>
+<td>8 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.i_gate_opened</code></td>
+<td><code>Program:Stripping_Machine_2.i_gate_opened</code></td>
+<td><code>1</code> = Gate 개방 위치 입력</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="drop-permit">
+<h2>2. Drop 허가와 HMI 입력 (SM별 8점)</h2>
+<div aria-label="SM별 Drop 허가 태그, 좌우 스크롤 가능" class="table-scroll" data-copy-columns="SM#1 허가|SM#2 허가" role="region" tabindex="0">
+<table class="tag-table">
+<thead>
+<tr>
+<th scope="col">펜 / 형식</th>
+<th scope="col">SM#1 태그</th>
+<th scope="col">SM#2 태그</th>
+<th scope="col">확인값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.o_gate_open</code></td>
+<td><code>Program:Stripping_Machine_2.o_gate_open</code></td>
+<td><code>1</code> = PLC Open 출력</td>
+</tr>
+<tr>
+<td>2 · 디지털 BOOL</td>
+<td><code>z_permit_sc1_sm1_drop</code></td>
+<td><code>z_permit_sc1_sm2_drop</code></td>
+<td><code>1</code> = 해당 SM Drop 허가</td>
+</tr>
+<tr>
+<td>3 · 디지털 BOOL</td>
+<td><code>Program:Sheet_Conveyor_1.f_indexed_for_sm1</code></td>
+<td><code>Program:Sheet_Conveyor_1.i_sheet_not_at_sm2</code></td>
+<td><code>1</code> = SM#1 인덱스 / SM#2 빈자리</td>
+</tr>
+<tr>
+<td>4 · 디지털 BOOL</td>
+<td><code>Program:Sheet_Conveyor_1.interlock_stopped</code></td>
+<td><code>Program:Sheet_Conveyor_1.interlock_stopped</code></td>
+<td><code>1</code> = SC#1 정지 확인</td>
+</tr>
+<tr>
+<td>5 · 디지털 BOOL</td>
+<td><code>z_mode_manual</code></td>
+<td><code>z_mode_manual</code></td>
+<td><code>1</code> = Manual 모드</td>
+</tr>
+<tr>
+<td>6 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.ui_i_gate_open</code></td>
+<td><code>Program:Stripping_Machine_2.ui_i_gate_open</code></td>
+<td><code>1</code> = HMI Open 입력</td>
+</tr>
+<tr>
+<td>7 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.ui_i_auto_gate</code></td>
+<td><code>Program:Stripping_Machine_2.ui_i_auto_gate</code></td>
+<td><code>1</code> = Auto Manual Retry Open 입력</td>
+</tr>
+<tr>
+<td>8 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.var_cmd_gate_open</code></td>
+<td><code>Program:Stripping_Machine_2.var_cmd_gate_open</code></td>
+<td><code>1</code> = Open 명령</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="conveyor-robot">
+<h2>3. SC#1 정체와 Robot #3 대기 (공통 8점)</h2>
+<div aria-label="SC#1 및 Robot #3 Trend 태그, 좌우 스크롤 가능" class="table-scroll" data-copy-columns="SC#1·Robot #3" role="region" tabindex="0">
+<table class="tag-table">
+<thead>
+<tr>
+<th scope="col">펜 / 형식</th>
+<th scope="col">태그</th>
+<th scope="col">확인값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 디지털 BOOL</td>
+<td><code>Program:Sheet_Conveyor_1.i_sheet_not_at_transfer</code></td>
+<td><code>0</code> = SC#1 취출 위치 점유</td>
+</tr>
+<tr>
+<td>2 · 디지털 BOOL</td>
+<td><code>f_sheet_at_transfer_latch</code></td>
+<td><code>1</code> = 취출 위치 점유 래치. SC#1 기동 차단</td>
+</tr>
+<tr>
+<td>3 · 디지털 BOOL</td>
+<td><code>Program:Sheet_Conveyor_1.permit_start</code></td>
+<td><code>1</code> = SC#1 기동 허가</td>
+</tr>
+<tr>
+<td>4 · 디지털 BOOL</td>
+<td><code>Program:Robot3.i_clear_of_infeed</code></td>
+<td><code>0</code> = Robot #3 이탈 미확인. SC#1 기동 차단</td>
+</tr>
+<tr>
+<td>5 · 디지털 BOOL</td>
+<td><code>Program:Robot3.i_gripper_closed</code></td>
+<td><code>1</code> = 그리퍼 닫힘</td>
+</tr>
+<tr>
+<td>6 · 디지털 BOOL</td>
+<td><code>z_permit_sc2_r3_load</code></td>
+<td><code>1</code> = SC#2 적재 허가</td>
+</tr>
+<tr>
+<td>7 · 디지털 BOOL</td>
+<td><code>Program:Robot3.permit_load_outfeed</code></td>
+<td><code>1</code> = Robot #3 적재 허가</td>
+</tr>
+<tr>
+<td>8 · 디지털 BOOL</td>
+<td><code>Program:Robot3.o_load_outfeed</code></td>
+<td><code>1</code> = Robot #3 적재 명령</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="drop-turn">
+<h2>4. SM#1·SM#2 Drop 차례 비교 (공통 8점)</h2>
+<p>CSM1에서 SC#1이 정지하면 SM#1 허가는 SM#1 인덱스를 보고, SM#2 허가는 SM#2 투입 위치의 빈자리 입력을 본다. SM#2 허가에는 자기 인덱스 조건이 없어, <strong>SM#1 인덱스가 유지되는 동안 SM#2 위치가 빈자리로 읽히면 두 허가가 함께 켜질 수 있다.</strong> CSM2에서도 같은지 아래 8점을 기존 SM별 Gate 동작 Trend와 같은 사건에서 기록한다.</p>
+<div aria-label="SM1·SM2 Drop 차례 비교 Trend 8점, 좌우 스크롤 가능" class="table-scroll" data-copy-columns="Drop 차례" role="region" tabindex="0">
+<table class="tag-table">
+<thead>
+<tr>
+<th scope="col">펜 / 형식</th>
+<th scope="col">태그</th>
+<th scope="col">확인값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 디지털 BOOL</td>
+<td><code>f_sheet_at_transfer_latch</code></td>
+<td><code>1</code> = SC#1 취출 위치 점유 래치</td>
+</tr>
+<tr>
+<td>2 · 디지털 BOOL</td>
+<td><code>Program:Sheet_Conveyor_1.interlock_stopped</code></td>
+<td><code>1</code> = SC#1 정지 조건 성립</td>
+</tr>
+<tr>
+<td>3 · 디지털 BOOL</td>
+<td><code>Program:Sheet_Conveyor_1.f_indexed_for_sm1</code></td>
+<td><code>1</code> = SM#1 인덱스로 판단</td>
+</tr>
+<tr>
+<td>4 · 디지털 BOOL</td>
+<td><code>Program:Sheet_Conveyor_1.i_sheet_not_at_sm2</code></td>
+<td><code>1</code> = SM#2 투입 위치를 빈자리로 판단</td>
+</tr>
+<tr>
+<td>5 · 디지털 BOOL</td>
+<td><code>z_permit_sc1_sm1_drop</code></td>
+<td><code>1</code> = SM#1 Drop 허가</td>
+</tr>
+<tr>
+<td>6 · 디지털 BOOL</td>
+<td><code>z_permit_sc1_sm2_drop</code></td>
+<td><code>1</code> = SM#2 Drop 허가</td>
+</tr>
+<tr>
+<td>7 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_1.o_gate_open</code></td>
+<td><code>1</code> = SM#1 PLC Open 출력</td>
+</tr>
+<tr>
+<td>8 · 디지털 BOOL</td>
+<td><code>Program:Stripping_Machine_2.o_gate_open</code></td>
+<td><code>1</code> = SM#2 PLC Open 출력</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-label="Drop 차례 판정표, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0">
+<table class="reading-table">
+<thead>
+<tr>
+<th scope="col">같은 사건에서 보이는 값</th>
+<th scope="col">판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM#1 인덱스가 <code>1</code>인 동안 SM#2 빈자리 판정과 SM#2 허가가 <code>1</code>이고, SM#2 Open 출력이 켜진다.</td>
+<td>SM#1 인덱스가 유지되는 동안 SM#2가 허가된 경로다. 두 허가가 동시에 켜졌는지 함께 확인한다.</td>
+</tr>
+<tr>
+<td>하단 원신호 <code>i_copper_not_dropped=0</code>이 계속되고, <code>f_copper_dropped=0</code>인 상태에서 실제 배출 Step이 새로 켜진다.</td>
+<td>하단 감지가 해제되기 전에 배출로 들어갔다. Pinch Roll 감지와 타이머 누적값을 확인한다.</td>
+</tr>
+<tr>
+<td>실제 배출 Step이 먼저 켜지고 하단이 감지된 뒤 Open Step이 켜진다.</td>
+<td>이미 들어간 배출 단계가 하단 점유를 다시 확인하지 않고 Open으로 넘어가는 경우와 일치한다.</td>
+</tr>
+<tr>
+<td>SM#2 자동 운전 중 허가가 꺼진 상태로 Open 출력이 기록된다.</td>
+<td>Manual 전환과 짧은 허가 펄스의 기록 누락을 확인한다. 둘 다 확인되지 않으면 CSM2의 최종 출력 경로를 대조한다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="machine-comparison">
+<h2>5. 1호기·2호기 같은 만재 조건 비교</h2>
+<p>1호기와 2호기 PLC에 <strong>같은 구성의 8점 Trend를 각각 2개</strong> 만든다. 호기당 16펜이다. 먼저 SM#2를 비교한다. SM#1도 비교할 때는 첫 번째 Trend만 위의 SM#1 Gate 동작 8점으로 바꾸고 차례 비교 8점은 그대로 쓴다. 모든 펜은 <strong>디지털 BOOL</strong>이다. 2호기에서 태그 이름이 다르면 같은 역할의 태그와 입력 극성을 확인해 넣는다.</p>
+<div aria-label="1호기 2호기 비교 Trend 태그 16점, 좌우 스크롤 가능" class="table-scroll" data-copy-columns="Trend A|Trend B" role="region" tabindex="0">
+<table class="tag-table">
+<thead>
+<tr>
+<th scope="col">펜</th>
+<th scope="col">Trend A · SM#2 Gate 동작</th>
+<th scope="col">Trend B · 양쪽 Drop 차례</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Program:Stripping_Machine_2.i_copper_not_dropped</code></td>
+<td><code>f_sheet_at_transfer_latch</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Program:Stripping_Machine_2.f_copper_on_pinch_roll</code></td>
+<td><code>Program:Sheet_Conveyor_1.interlock_stopped</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Program:Stripping_Machine_2.f_copper_dropped</code></td>
+<td><code>Program:Sheet_Conveyor_1.f_indexed_for_sm1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Program:Stripping_Machine_2.State_Discharge_002.X</code></td>
+<td><code>Program:Sheet_Conveyor_1.i_sheet_not_at_sm2</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Program:Stripping_Machine_2.State_Open_Gate_002.X</code></td>
+<td><code>z_permit_sc1_sm1_drop</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>Program:Stripping_Machine_2.var_cmd_gate_open</code></td>
+<td><code>z_permit_sc1_sm2_drop</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>Program:Stripping_Machine_2.o_gate_open</code></td>
+<td><code>Program:Stripping_Machine_1.o_gate_open</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>Program:Stripping_Machine_2.i_gate_opened</code></td>
+<td><code>Program:Stripping_Machine_2.o_gate_open</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-label="5. 1호기·2호기 같은 만재 조건 비교 표 2, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0"><table class="reading-table">
+<thead>
+<tr>
+<th scope="col">기록할 때</th>
+<th scope="col">맞춰 볼 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조업 상태</td>
+<td>두 호기 모두 자동 운전에서 SC#1 만재, 두 SM 상부 Gate에 동판 대기, Robot #3가 동판을 든 채 대기한 구간을 고른다. 취출 위치 점유 래치만으로 전 구간 만재를 판단하지 않는다.</td>
+</tr>
+<tr>
+<td>비교 시작점</td>
+<td>만재 구간에 들어가 <code>f_sheet_at_transfer_latch=1</code>과 <code>interlock_stopped=1</code>이 처음 함께 유지되는 시점을 각 로그에서 기준으로 잡는다. 1호기에서 Gate 출력이 없어도 같은 기준으로 비교할 수 있다.</td>
+</tr>
+<tr>
+<td>기록 방법</td>
+<td>두 호기의 샘플 주기를 같게 설정하고 정체 전부터 기록한다. 같은 호기에서 A·B를 함께 실행한다. 한 샘플에 같이 찍힌 신호의 선후나 샘플 사이에 빠질 수 있는 짧은 펄스는 판정을 보류한다.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="1호기 2호기 Trend 판정 기준, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0">
+<table class="reading-table">
+<thead>
+<tr>
+<th scope="col">2호기에서 먼저 달라진 신호</th>
+<th scope="col">1호기와 비교한 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>두 호기 모두 하단 감지가 계속 <code>0</code>인데, 2호기에서만 Pinch Roll이 <code>1</code>이고 Drop 확인이 <code>0</code>인 채 배출 Step이 켜진다.</td>
+<td>하단은 계속 감지됐지만 Pinch Roll 조건 때문에 2호기에서 Drop 확인이 완료되지 않은 경로와 일치한다. Pinch Roll이 두 호기 모두 <code>0</code>이면 하단 입력의 순간 해제와 타이머 누적값 <code>.ACC</code>를 대조한다.</td>
+</tr>
+<tr>
+<td>2호기만 SM#1 인덱스가 <code>1</code>인 동안 SM#2 빈자리 입력이 <code>1</code>이 되고, SM#2 허가와 Open 출력이 뒤따른다.</td>
+<td>같은 인덱스에서 2호기만 SM#2에 Drop 허가가 생겼다. 빈자리 입력이 실제 동판 위치와 일치하는지 확인한다.</td>
+</tr>
+<tr>
+<td>2호기에서 배출 Step이 먼저 켜지고, 그 뒤 하단 감지가 들어온 상태에서 Open Step이 켜진다.</td>
+<td>하단 점유가 들어오기 전에 2호기가 배출에 진입한 경우다. 양쪽 배출 Step이 처음 켜진 시각을 비교한다.</td>
+</tr>
+<tr>
+<td>하단과 Drop 확인이 두 호기 모두 같고, 2호기만 Open Step보다 먼저 Open 명령이 켜진다.</td>
+<td>SM#2 Drop 허가와 HMI 입력 Trend를 추가해 Manual·Gate Open·Auto Manual Retry 입력을 비교한다.</td>
+</tr>
+<tr>
+<td>2호기에서 개방 위치 입력이 바뀌는데 Open 출력 상승 기록이 없다.</td>
+<td>짧은 출력 펄스가 빠졌는지 다시 보고, 충분한 선행 기록에도 차이가 남으면 출력 모듈과 실물 개방 신호를 대조한다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="solutions">
+<h2>해결방안</h2>
+<p>CSM2 원본과 Trend에서 같은 경로가 확인되면 아래 순서로 검토한다.</p>
+<div aria-label="해결방안 표 1, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0"><table class="reading-table">
+<thead>
+<tr>
+<th scope="col">확인된 문제</th>
+<th scope="col">해결안</th>
+<th scope="col">적용 전 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>두 SM의 허가가 겹치거나 자기 차례가 아닌데 열림</td>
+<td>SC#1이 현재 Drop할 SM 한 대만 정하고, 각 SM은 자기 차례와 해당 투입 위치의 빈자리 확인이 함께 성립할 때만 새 배출을 시작한다. 정상 운전에서 두 설비가 교대로 배출하도록 설계됐는지 먼저 확인한다.</td>
+<td>정상 교대, 한쪽 SM 정지, 재기동에서 차례가 유지되거나 정상적으로 넘어가는지 확인한다.</td>
+</tr>
+<tr>
+<td>하단 감지가 풀리기 전에 다음 장이 Drop됨</td>
+<td>해당 하단 위치가 비었다는 원신호를 배출 진입과 <strong>Gate를 새로 열기 직전</strong>에 확인한다. 이전 판의 하단 감지가 해제된 뒤에만 다음 장을 허가한다.</td>
+<td>하단 센서가 실제 투입 위치의 점유를 대표하는지 확인한다. 정상 투하 중 새 동판이 하단에 감지되더라도 진행 중인 동작은 정상 순서대로 끝나는지 확인한다.</td>
+</tr>
+<tr>
+<td>한 번 받은 허가나 Open 명령이 정체 이후에도 남음</td>
+<td>Drop 요청 한 건에 허가 한 번만 쓰도록 하고, 배출 완료 또는 취소 처리 뒤에 다음 허가를 발행한다. 중단 후 재개할 때는 차례와 실제 점유를 다시 확인한다.</td>
+<td>만재 중 허가 변동, 정지 중 대기, 재기동, HMI·Retry 경로에서 남은 명령으로 새 Open이 시작되지 않는지 확인한다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>먼저 기존 로직으로 Trend를 확보한다. 차례가 맞아도 하단에 동판이 남아 있으면 새 Gate Open이 없어야 하고, 하단이 비어도 상대 SM 차례면 새 Gate Open이 없어야 한다. 두 조건이 맞았을 때 해당 SM만 1회 배출하는지 확인한다. CSM2 적용은 원본 대조와 오프라인 시험, 현장 검증 이후에 판단한다.</p>
+</section>
+
+<section class="section" id="timer">
+<h2>추가 확인 (Drop 타이머 누적값)</h2>
+<div aria-label="Drop 타이머 누적값 태그, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0">
+<table class="tag-table">
+<thead>
+<tr>
+<th scope="col">SM#1 태그</th>
+<th scope="col">SM#2 태그</th>
+<th scope="col">형식</th>
+<th scope="col">확인값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Program:Stripping_Machine_1.timer_copper_dropped.ACC</code></td>
+<td><code>Program:Stripping_Machine_2.timer_copper_dropped.ACC</code></td>
+<td>숫자형 DINT (ms)</td>
+<td>CSM1에서 500 ms 도달 여부</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="/notes/">노트 목록</a><a href="#top">맨 위로 ↑</a></div>
+  </footer>
+  <script>
+    if (navigator.clipboard?.writeText) {
+      for (const box of document.querySelectorAll("[data-copy-columns]")) {
+        const controls = document.createElement("div");
+        controls.className = "copy-row";
+        const status = document.createElement("span");
+        status.className = "copy-status";
+        status.setAttribute("role", "status");
+        for (const [index, label] of box.dataset.copyColumns.split("|").entries()) {
+          const rows = [...box.querySelectorAll("tbody tr")];
+          const tags = rows.map(row => row.cells[index + 1].querySelector("code").textContent);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label + " 태그 복사";
+          button.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(tags.join("\n"));
+              status.textContent = label + " 태그 " + tags.length + "개를 복사했습니다.";
+            } catch {
+              status.textContent = "복사 권한을 확인하거나 표에서 태그를 직접 선택하세요.";
+            }
+          });
+          controls.append(button);
+        }
+        controls.append(status);
+        box.before(controls);
+      }
+    }
+  </script>
+</body>
+</html>
