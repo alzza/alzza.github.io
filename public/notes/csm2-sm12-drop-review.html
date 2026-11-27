@@ -119,14 +119,15 @@
     <div class="wrap">
       <div>
         <h1><span class="machine">csm#2 sm#1,2</span> drop 문제 검토</h1>
-        <p class="lead">SC#1이 만재일 때 어느 SM에 Drop 허가가 들어왔고, 하단 센서가 감지 중인데도 Gate가 왜 열렸는지 확인합니다.</p>
+        <p class="lead">SC#1과 SC#2가 만재일 때 두 SM의 Drop 차례와 Gate 동작을 1호기·2호기에서 비교합니다.</p>
       </div>
       <figure class="setup">
-        <figcaption>1호기·2호기 비교 구성</figcaption>
+        <figcaption>만재 비교 구성 (호기당)</figcaption>
         <dl>
-          <div><dt>SM#2 Gate 동작</dt><dd>8점</dd></div>
+          <div><dt>SM#1·SM#2 Gate 동작</dt><dd>8점 × 2</dd></div>
           <div><dt>양쪽 Drop 차례</dt><dd>8점</dd></div>
-          <div><dt>호기당 합계</dt><dd>16점 · BOOL</dd></div>
+          <div><dt>SC#1·SC#2 정체</dt><dd>8점</dd></div>
+          <div><dt>호기당 합계</dt><dd>32펜 · BOOL</dd></div>
         </dl>
       </figure>
     </div>
@@ -134,20 +135,99 @@
   <nav class="jump" aria-label="본문 목차">
     <div class="wrap">
       <a class="primary" href="#machine-comparison">1·2호기 비교</a>
+      <a href="#capture-verdict">캡처 판정표</a>
       <a href="#trend-sets">Trend 구성</a>
       <a href="#gate-motion">Gate 동작</a>
       <a href="#drop-permit">Drop 허가</a>
       <a href="#conveyor-robot">SC#1·Robot #3</a>
       <a href="#drop-turn">차례 확인</a>
-      <a href="#solutions">해결방안</a>
+      <a href="#solutions">현장 확인</a>
       <a href="#timer">타이머</a>
     </div>
   </nav>
   <main id="main" class="wrap">
 <p class="note"><strong>SC#1 다음 기동이 막히는 조건</strong>은 취출 위치 점유 래치가 켜져 있거나 Robot #3의 취출 구간 이탈이 확인되지 않은 경우다. SM#2 자동 Gate 출력은 SC#1 Drop 허가가 꺼져 있으면 차단된다.</p>
 
+<section class="section" id="machine-comparison">
+<h2>SC#1·SC#2 만재 시 1·2호기 비교</h2>
+<p>두 호기에 <strong>같은 8점 Trend 4개, 호기당 32펜</strong>을 등록한다. 모두 디지털 BOOL이다. SM#1과 SM#2의 배출 파형을 같은 정체에서 기록한다. 태그명과 확인값은 CSM1 기준이며, CSM2에 등록하기 전에 대응 태그와 극성을 확인한다.</p>
+<div class="table-scroll" role="region" aria-label="만재 조건과 캡처 안내, 좌우 스크롤 가능" tabindex="0">
+<table class="reading-table">
+<thead><tr><th scope="col">구분</th><th scope="col">확인할 내용</th></tr></thead>
+<tbody>
+  <tr><td>조업 상태</td><td>각 호기에서 자동 운전, SC#1·SC#2 만재, 두 SM 상부 Gate 동판 대기, Robot #3 동판 보유 대기가 겹친 구간을 고른다. 센서는 각 위치만 보여주므로 전체 만재와 동판 보유는 조업 관찰로 확인한다.</td></tr>
+  <tr><td>공통 기준점</td><td>SC#1 취출 점유 래치와 정지 조건이 함께 유지되고 SC#2 적재 위치도 점유된 첫 구간을 맞춘다. 두 호기에서 Gate가 열렸는지와 관계없이 같은 기준을 쓴다. 이미 점유된 상태에서 기록을 시작했다면 정체 시작 시점의 선후는 보류한다.</td></tr>
+  <tr><td>캡처에 남길 것</td><td>호기·Trend A/B/C/D 이름, 태그 범례, 샘플 주기, 시간축을 보이게 한다. 호기별 네 세트를 같은 사건에서 기록하고, 두 호기는 같은 샘플 주기로 맞춘다. 정체 전부터 Gate 동작 또는 대기 해제 이후까지 남긴다.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Trend A·B · SM#1 Gate / SM#2 Gate</h3>
+<div class="table-scroll" role="region" aria-label="두 SM Gate 비교 태그, 좌우 스크롤 가능" tabindex="0" data-copy-columns="Trend A (SM#1)|Trend B (SM#2)">
+<table class="tag-table">
+<thead><tr><th scope="col">펜</th><th scope="col">Trend A · SM#1</th><th scope="col">Trend B · SM#2</th><th scope="col">확인값</th></tr></thead>
+<tbody>
+  <tr><td>1</td><td><code>Program:Stripping_Machine_1.f_copper_in_gate</code></td><td><code>Program:Stripping_Machine_2.f_copper_in_gate</code></td><td>1 = 상부 Gate에 동판 대기</td></tr>
+  <tr><td>2</td><td><code>Program:Stripping_Machine_1.i_copper_not_dropped</code></td><td><code>Program:Stripping_Machine_2.i_copper_not_dropped</code></td><td>0 = 하단 감지, 1 = 감지 해제</td></tr>
+  <tr><td>3</td><td><code>Program:Stripping_Machine_1.f_copper_on_pinch_roll</code></td><td><code>Program:Stripping_Machine_2.f_copper_on_pinch_roll</code></td><td>1 = Pinch Roll 감지</td></tr>
+  <tr><td>4</td><td><code>Program:Stripping_Machine_1.f_copper_dropped</code></td><td><code>Program:Stripping_Machine_2.f_copper_dropped</code></td><td>1 = PLC Drop 확인 완료</td></tr>
+  <tr><td>5</td><td><code>Program:Stripping_Machine_1.State_Discharge_001.X</code></td><td><code>Program:Stripping_Machine_2.State_Discharge_002.X</code></td><td>1 = 자동 배출 Step 활성</td></tr>
+  <tr><td>6</td><td><code>Program:Stripping_Machine_1.State_Open_Gate_002.X</code></td><td><code>Program:Stripping_Machine_2.State_Open_Gate_002.X</code></td><td>1 = Open Step 활성</td></tr>
+  <tr><td>7</td><td><code>Program:Stripping_Machine_1.o_gate_open</code></td><td><code>Program:Stripping_Machine_2.o_gate_open</code></td><td>1 = PLC Open 출력</td></tr>
+  <tr><td>8</td><td><code>Program:Stripping_Machine_1.i_gate_opened</code></td><td><code>Program:Stripping_Machine_2.i_gate_opened</code></td><td>1 = Gate 개방 위치 입력</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Trend C · 양쪽 Drop 차례</h3>
+<div class="table-scroll" role="region" aria-label="만재 시 Drop 차례 비교 태그, 좌우 스크롤 가능" tabindex="0" data-copy-columns="Trend C (Drop 차례)">
+<table class="tag-table">
+<thead><tr><th scope="col">펜</th><th scope="col">태그</th><th scope="col">확인값</th></tr></thead>
+<tbody>
+  <tr><td>1</td><td><code>f_sheet_at_transfer_latch</code></td><td>1 = SC#1 취출 위치 점유 래치</td></tr>
+  <tr><td>2</td><td><code>Program:Sheet_Conveyor_1.interlock_stopped</code></td><td>1 = SC#1 정지 조건 성립</td></tr>
+  <tr><td>3</td><td><code>Program:Sheet_Conveyor_1.f_indexed_for_sm1</code></td><td>1 = SM#1 인덱스</td></tr>
+  <tr><td>4</td><td><code>Program:Sheet_Conveyor_1.i_sheet_not_at_sm2</code></td><td>1 = SM#2 투입 위치 빈자리</td></tr>
+  <tr><td>5</td><td><code>z_permit_sc1_sm1_drop</code></td><td>1 = SM#1 Drop 허가</td></tr>
+  <tr><td>6</td><td><code>z_permit_sc1_sm2_drop</code></td><td>1 = SM#2 Drop 허가</td></tr>
+  <tr><td>7</td><td><code>Program:Stripping_Machine_1.o_gate_open</code></td><td>1 = SM#1 PLC Open 출력</td></tr>
+  <tr><td>8</td><td><code>Program:Stripping_Machine_2.o_gate_open</code></td><td>1 = SM#2 PLC Open 출력</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Trend D · SC#1·SC#2 정체와 Robot #3 대기</h3>
+<div class="table-scroll" role="region" aria-label="SC#1·SC#2 만재와 Robot #3 대기 태그, 좌우 스크롤 가능" tabindex="0" data-copy-columns="Trend D (정체)">
+<table class="tag-table">
+<thead><tr><th scope="col">펜</th><th scope="col">태그</th><th scope="col">확인값</th></tr></thead>
+<tbody>
+  <tr><td>1</td><td><code>f_sheet_at_transfer_latch</code></td><td>1 = SC#1 취출 위치 점유 래치</td></tr>
+  <tr><td>2</td><td><code>Program:Sheet_Conveyor_2.i_sheet_not_at_transfer</code></td><td>0 = SC#2 Robot #3 적재 위치 점유</td></tr>
+  <tr><td>3</td><td><code>Program:Sheet_Conveyor_2.i_sheet_at_stacker</code></td><td>1 = SC#2 Stacker 쪽 동판 감지</td></tr>
+  <tr><td>4</td><td><code>Program:Sheet_Conveyor_2.interlock_stopped</code></td><td>1 = SC#2 정지 조건 성립</td></tr>
+  <tr><td>5</td><td><code>z_permit_sc2_r3_load</code></td><td>1 = SC#2 적재 허가</td></tr>
+  <tr><td>6</td><td><code>Program:Robot3.i_gripper_closed</code></td><td>1 = Robot #3 그리퍼 닫힘</td></tr>
+  <tr><td>7</td><td><code>Program:Robot3.i_clear_of_infeed</code></td><td>0 = Robot #3의 SC#1 취출 구간 이탈 미확인</td></tr>
+  <tr><td>8</td><td><code>Program:Robot3.permit_load_outfeed</code></td><td>1 = Robot #3 적재 허가</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="capture-verdict">캡처 판정표</h3>
+<p>두 호기에서 <strong>처음 달라진 태그와 시각</strong>을 표시한다. 한 샘플에 같이 찍힌 변화의 선후는 보류한다.</p>
+<div class="table-scroll" role="region" aria-label="1·2호기 만재 캡처 판정표, 좌우 스크롤 가능" tabindex="0">
+<table class="reading-table">
+<thead><tr><th scope="col">첫 차이</th><th scope="col">바로 확인할 것</th></tr></thead>
+<tbody>
+  <tr><td>SC#2 적재 허가부터 꺼짐</td><td>SC#2 입구 점유 또는 정지 조건부터 확인한다. Robot #3 적재 대기와 함께 보면 정체가 시작된 쪽을 좁힐 수 있다.</td></tr>
+  <tr><td>하단은 계속 0인데 2호기만 Drop 확인 0에서 배출 진입</td><td>Pinch Roll 신호가 먼저 달라졌는지 본다. Pinch Roll 차이가 없으면 하단 입력의 순간 해제와 타이머 누적값을 비교한다.</td></tr>
+  <tr><td>2호기만 빈자리 1 → Drop 허가 1 → Open 출력 1</td><td>SC#1이 어느 SM 차례로 판단했는지와 실제 SM#2 투입 위치를 대조한다. 양쪽 Drop 허가가 겹쳤는지도 확인한다.</td></tr>
+  <tr><td>2호기만 배출 Step이 먼저 켜지고 하단 감지가 뒤따름</td><td>하단이 차기 전에 배출에 들어간 경우다. 두 호기의 마지막 이동과 배출 진입 시점을 비교한다.</td></tr>
+  <tr><td>Open Step 없이 출력이 켜지거나, 출력 상승 없이 개방 입력이 바뀜</td><td>첫 경우는 HMI·Retry와 내부 Open 명령을 추가로 본다. 두 번째는 펄스 기록 누락을 확인한 뒤 개방 위치 입력과 실제 출력·밸브를 대조한다.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
 <section class="section" id="trend-sets">
-<h2>8점 Trend 구성</h2>
+<h2>보조 점검용 Trend 구성</h2>
+<p>만재 조건의 1·2호기 비교는 위의 Trend A~D를 사용한다. 아래 세트는 HMI 입력이나 한쪽 SM을 따로 확인할 때 쓴다.</p>
 <div aria-label="8점 Trend 구성 표 1, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0"><table class="reading-table">
 <thead>
 <tr>
@@ -452,148 +532,21 @@
 </div>
 </section>
 
-<section class="section" id="machine-comparison">
-<h2>5. 1호기·2호기 같은 만재 조건 비교</h2>
-<p>1호기와 2호기 PLC에 <strong>같은 구성의 8점 Trend를 각각 2개</strong> 만든다. 호기당 16펜이다. 먼저 SM#2를 비교한다. SM#1도 비교할 때는 첫 번째 Trend만 위의 SM#1 Gate 동작 8점으로 바꾸고 차례 비교 8점은 그대로 쓴다. 모든 펜은 <strong>디지털 BOOL</strong>이다. 2호기에서 태그 이름이 다르면 같은 역할의 태그와 입력 극성을 확인해 넣는다.</p>
-<div aria-label="1호기 2호기 비교 Trend 태그 16점, 좌우 스크롤 가능" class="table-scroll" data-copy-columns="Trend A|Trend B" role="region" tabindex="0">
-<table class="tag-table">
-<thead>
-<tr>
-<th scope="col">펜</th>
-<th scope="col">Trend A · SM#2 Gate 동작</th>
-<th scope="col">Trend B · 양쪽 Drop 차례</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><code>Program:Stripping_Machine_2.i_copper_not_dropped</code></td>
-<td><code>f_sheet_at_transfer_latch</code></td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>Program:Stripping_Machine_2.f_copper_on_pinch_roll</code></td>
-<td><code>Program:Sheet_Conveyor_1.interlock_stopped</code></td>
-</tr>
-<tr>
-<td>3</td>
-<td><code>Program:Stripping_Machine_2.f_copper_dropped</code></td>
-<td><code>Program:Sheet_Conveyor_1.f_indexed_for_sm1</code></td>
-</tr>
-<tr>
-<td>4</td>
-<td><code>Program:Stripping_Machine_2.State_Discharge_002.X</code></td>
-<td><code>Program:Sheet_Conveyor_1.i_sheet_not_at_sm2</code></td>
-</tr>
-<tr>
-<td>5</td>
-<td><code>Program:Stripping_Machine_2.State_Open_Gate_002.X</code></td>
-<td><code>z_permit_sc1_sm1_drop</code></td>
-</tr>
-<tr>
-<td>6</td>
-<td><code>Program:Stripping_Machine_2.var_cmd_gate_open</code></td>
-<td><code>z_permit_sc1_sm2_drop</code></td>
-</tr>
-<tr>
-<td>7</td>
-<td><code>Program:Stripping_Machine_2.o_gate_open</code></td>
-<td><code>Program:Stripping_Machine_1.o_gate_open</code></td>
-</tr>
-<tr>
-<td>8</td>
-<td><code>Program:Stripping_Machine_2.i_gate_opened</code></td>
-<td><code>Program:Stripping_Machine_2.o_gate_open</code></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div aria-label="5. 1호기·2호기 같은 만재 조건 비교 표 2, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0"><table class="reading-table">
-<thead>
-<tr>
-<th scope="col">기록할 때</th>
-<th scope="col">맞춰 볼 조건</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>조업 상태</td>
-<td>두 호기 모두 자동 운전에서 SC#1 만재, 두 SM 상부 Gate에 동판 대기, Robot #3가 동판을 든 채 대기한 구간을 고른다. 취출 위치 점유 래치만으로 전 구간 만재를 판단하지 않는다.</td>
-</tr>
-<tr>
-<td>비교 시작점</td>
-<td>만재 구간에 들어가 <code>f_sheet_at_transfer_latch=1</code>과 <code>interlock_stopped=1</code>이 처음 함께 유지되는 시점을 각 로그에서 기준으로 잡는다. 1호기에서 Gate 출력이 없어도 같은 기준으로 비교할 수 있다.</td>
-</tr>
-<tr>
-<td>기록 방법</td>
-<td>두 호기의 샘플 주기를 같게 설정하고 정체 전부터 기록한다. 같은 호기에서 A·B를 함께 실행한다. 한 샘플에 같이 찍힌 신호의 선후나 샘플 사이에 빠질 수 있는 짧은 펄스는 판정을 보류한다.</td>
-</tr>
-</tbody>
-</table></div>
-<div aria-label="1호기 2호기 Trend 판정 기준, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0">
-<table class="reading-table">
-<thead>
-<tr>
-<th scope="col">2호기에서 먼저 달라진 신호</th>
-<th scope="col">1호기와 비교한 판정</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>두 호기 모두 하단 감지가 계속 <code>0</code>인데, 2호기에서만 Pinch Roll이 <code>1</code>이고 Drop 확인이 <code>0</code>인 채 배출 Step이 켜진다.</td>
-<td>하단은 계속 감지됐지만 Pinch Roll 조건 때문에 2호기에서 Drop 확인이 완료되지 않은 경로와 일치한다. Pinch Roll이 두 호기 모두 <code>0</code>이면 하단 입력의 순간 해제와 타이머 누적값 <code>.ACC</code>를 대조한다.</td>
-</tr>
-<tr>
-<td>2호기만 SM#1 인덱스가 <code>1</code>인 동안 SM#2 빈자리 입력이 <code>1</code>이 되고, SM#2 허가와 Open 출력이 뒤따른다.</td>
-<td>같은 인덱스에서 2호기만 SM#2에 Drop 허가가 생겼다. 빈자리 입력이 실제 동판 위치와 일치하는지 확인한다.</td>
-</tr>
-<tr>
-<td>2호기에서 배출 Step이 먼저 켜지고, 그 뒤 하단 감지가 들어온 상태에서 Open Step이 켜진다.</td>
-<td>하단 점유가 들어오기 전에 2호기가 배출에 진입한 경우다. 양쪽 배출 Step이 처음 켜진 시각을 비교한다.</td>
-</tr>
-<tr>
-<td>하단과 Drop 확인이 두 호기 모두 같고, 2호기만 Open Step보다 먼저 Open 명령이 켜진다.</td>
-<td>SM#2 Drop 허가와 HMI 입력 Trend를 추가해 Manual·Gate Open·Auto Manual Retry 입력을 비교한다.</td>
-</tr>
-<tr>
-<td>2호기에서 개방 위치 입력이 바뀌는데 Open 출력 상승 기록이 없다.</td>
-<td>짧은 출력 펄스가 빠졌는지 다시 보고, 충분한 선행 기록에도 차이가 남으면 출력 모듈과 실물 개방 신호를 대조한다.</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-
 <section class="section" id="solutions">
-<h2>해결방안</h2>
-<p>CSM2 원본과 Trend에서 같은 경로가 확인되면 아래 순서로 검토한다.</p>
-<div aria-label="해결방안 표 1, 좌우 스크롤 가능" class="table-scroll" role="region" tabindex="0"><table class="reading-table">
-<thead>
-<tr>
-<th scope="col">확인된 문제</th>
-<th scope="col">해결안</th>
-<th scope="col">적용 전 확인</th>
-</tr>
-</thead>
+<h2>캡처 후 현장 확인</h2>
+<p>파형을 비교해 차이가 시작된 곳부터 확인한다. 프로그램 수정 없이 먼저 점검할 항목이다.</p>
+<div class="table-scroll" role="region" aria-label="프로그램 수정 전 현장 점검, 좌우 스크롤 가능" tabindex="0">
+<table class="reading-table">
+<thead><tr><th scope="col">캡처에서 확인한 차이</th><th scope="col">설비·조업 점검</th></tr></thead>
 <tbody>
-<tr>
-<td>두 SM의 허가가 겹치거나 자기 차례가 아닌데 열림</td>
-<td>SC#1이 현재 Drop할 SM 한 대만 정하고, 각 SM은 자기 차례와 해당 투입 위치의 빈자리 확인이 함께 성립할 때만 새 배출을 시작한다. 정상 운전에서 두 설비가 교대로 배출하도록 설계됐는지 먼저 확인한다.</td>
-<td>정상 교대, 한쪽 SM 정지, 재기동에서 차례가 유지되거나 정상적으로 넘어가는지 확인한다.</td>
-</tr>
-<tr>
-<td>하단 감지가 풀리기 전에 다음 장이 Drop됨</td>
-<td>해당 하단 위치가 비었다는 원신호를 배출 진입과 <strong>Gate를 새로 열기 직전</strong>에 확인한다. 이전 판의 하단 감지가 해제된 뒤에만 다음 장을 허가한다.</td>
-<td>하단 센서가 실제 투입 위치의 점유를 대표하는지 확인한다. 정상 투하 중 새 동판이 하단에 감지되더라도 진행 중인 동작은 정상 순서대로 끝나는지 확인한다.</td>
-</tr>
-<tr>
-<td>한 번 받은 허가나 Open 명령이 정체 이후에도 남음</td>
-<td>Drop 요청 한 건에 허가 한 번만 쓰도록 하고, 배출 완료 또는 취소 처리 뒤에 다음 허가를 발행한다. 중단 후 재개할 때는 차례와 실제 점유를 다시 확인한다.</td>
-<td>만재 중 허가 변동, 정지 중 대기, 재기동, HMI·Retry 경로에서 남은 명령으로 새 Open이 시작되지 않는지 확인한다.</td>
-</tr>
+  <tr><td>SC#2 적재가 먼저 막힘</td><td>SC#2 입구, Stacker 쪽 배출 대기와 Robot #3의 대기 위치를 확인한다. 정체가 시작된 설비부터 기존 복구 절차로 확인한다.</td></tr>
+  <tr><td>하단·Pinch Roll·빈자리 판정이 실제와 다름</td><td>두 호기의 동판 정지 위치, 센서 감지 범위, 고정 상태, 오염과 배선을 대조한다. 실제 동판과 PLC 입력을 같은 위치에서 비교한다.</td></tr>
+  <tr><td>인덱스·HMI·Retry 값이 먼저 다름</td><td>두 호기의 마지막 정상 인덱스 위치, 정체 이후 복귀 순서, 표시된 운전 모드와 조작 기록을 비교한다.</td></tr>
+  <tr><td>PLC 출력과 실물 Gate 동작이 다름</td><td>안전하게 정지·격리한 뒤 출력 모듈과 밸브, 개방 위치 입력을 확인한다.</td></tr>
 </tbody>
-</table></div>
-<p>먼저 기존 로직으로 Trend를 확보한다. 차례가 맞아도 하단에 동판이 남아 있으면 새 Gate Open이 없어야 하고, 하단이 비어도 상대 SM 차례면 새 Gate Open이 없어야 한다. 두 조건이 맞았을 때 해당 SM만 1회 배출하는지 확인한다. CSM2 적용은 원본 대조와 오프라인 시험, 현장 검증 이후에 판단한다.</p>
+</table>
+</div>
+<p>태그값이 같아 보이는데 결과가 다르면 먼저 기록 구간과 샘플 누락을 확인한다. 원본 Trend 로그가 있으면 캡처와 함께 대조한다.</p>
 </section>
 
 <section class="section" id="timer">
