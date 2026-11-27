@@ -14,9 +14,9 @@ tags: ["CSM", "PLC", "Studio 5000", "Trend", "인터록"]
 | SM#2 먼저 | SM#2 Gate 동작 1개, SM#2 Drop 허가 1개, SC#1·Robot #3 공통 1개 | **3개 / 24펜** |
 | SM#1·SM#2 동시 | SM#1 2개, SM#2 2개, SC#1·Robot #3 공통 1개 | **5개 / 40펜** |
 
-표의 SM#1·SM#2 열은 각각 별도 Trend로 등록한다. 태그명과 확인값은 **CSM1 기준**이며, CSM2 Online에서 대응 태그와 극성을 대조한다.
+표의 SM#1·SM#2 열은 각각 별도 디지털 Trend로 등록한다. 기본 구성의 아날로그 입출력은 0점이다. 태그명과 확인값은 **CSM1 기준**이며, CSM2 Online에서 대응 태그와 극성을 대조한다.
 
-## 1. Gate 동작 — SM별 8점
+## 1. Gate 동작 (SM별 8점)
 
 <div class="note-identifier-table" tabindex="0" role="region" aria-label="SM별 Gate 동작 태그, 좌우 스크롤 가능">
 
@@ -33,7 +33,7 @@ tags: ["CSM", "PLC", "Studio 5000", "Trend", "인터록"]
 
 </div>
 
-## 2. Drop 허가와 HMI 입력 — SM별 8점
+## 2. Drop 허가와 HMI 입력 (SM별 8점)
 
 <div class="note-identifier-table" tabindex="0" role="region" aria-label="SM별 Drop 허가 태그, 좌우 스크롤 가능">
 
@@ -50,7 +50,7 @@ tags: ["CSM", "PLC", "Studio 5000", "Trend", "인터록"]
 
 </div>
 
-## 3. SC#1 정체와 Robot #3 대기 — 공통 8점
+## 3. SC#1 정체와 Robot #3 대기 (공통 8점)
 
 <div class="note-identifier-table" tabindex="0" role="region" aria-label="SC#1 및 Robot #3 Trend 태그, 좌우 스크롤 가능">
 
@@ -67,7 +67,7 @@ tags: ["CSM", "PLC", "Studio 5000", "Trend", "인터록"]
 
 </div>
 
-## 추가 확인 — Drop 타이머 누적값
+## 추가 확인 (Drop 타이머 누적값)
 
 <div class="note-identifier-table" tabindex="0" role="region" aria-label="Drop 타이머 누적값 태그, 좌우 스크롤 가능">
 
