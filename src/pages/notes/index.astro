@@ -16,12 +16,34 @@ const tags = allTags(notes);
   <div class="wrap">
     <section class="hero">
       <h1>노트</h1>
-      <p>태그와 검색으로 고릅니다. 바로 아래 노란 버튼이 검색창, 카드, 게시판 켜고 끄기입니다.</p>
+      <p>검색과 태그로 글을 찾고, 한 페이지에 20·30·50개 또는 전체를 표시합니다. 카드와 게시판은 아래에서 전환할 수 있습니다.</p>
+      <p class="note-template-link"><a href="/notes/note-format-example.html">새 노트 작성용 공통 포맷 예시 보기 →</a></p>
     </section>
     <ModuleBar />
     <TagFilter tags={tags} />
+    <h2 class="notes-list-title">노트 기록</h2>
+    <div class="note-page-controls" data-note-pagination>
+      <label for="note-page-size">한 페이지에</label>
+      <select id="note-page-size" data-note-page-size aria-label="한 페이지에 표시할 글 수">
+        <option value="20" selected>20개</option>
+        <option value="30">30개</option>
+        <option value="50">50개</option>
+        <option value="all">전체</option>
+      </select>
+      <span class="note-page-status" data-note-page-status role="status" aria-live="polite"></span>
+    </div>
+    <nav class="note-page-nav" data-note-page-nav aria-label="노트 페이지 이동">
+      <button type="button" data-page-prev>이전</button>
+      <span class="note-page-numbers" data-page-numbers></span>
+      <button type="button" data-page-next>다음</button>
+    </nav>
     <InsightGrid notes={notes} />
     <BoardList notes={notes} />
+    <nav class="note-page-nav note-page-nav-bottom" data-note-page-nav aria-label="노트 페이지 이동">
+      <button type="button" data-page-prev>이전</button>
+      <span class="note-page-numbers" data-page-numbers></span>
+      <button type="button" data-page-next>다음</button>
+    </nav>
   </div>
   <script is:inline src="/notes-kit.js"></script>
 </Base>

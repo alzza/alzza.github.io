@@ -35,3 +35,5 @@ http://localhost:4321
 ## Note Page 공통 디자인
 
 앞으로 작성하거나 개편하는 모든 Note Page는 [`docs/note-page-format.md`](docs/note-page-format.md)를 기본 형식으로 사용한다. System/Light/Dark와 Clean/Editorial/Product/Swiss 선택, 긴 이미지(PNG/WebP/JPG) 및 Print/PDF 내보내기를 포함한다. 예외가 필요하면 이유를 기록한다.
+
+새 노트를 만들 때는 [노트 포맷 예시](https://alzza.github.io/notes/note-format-example.html)와 `public/note-page-template.css`, `public/note-page-template.js`를 참고한다. 노트 기록 전체는 `/notes/`에서 검색과 페이지 이동으로 관리한다.

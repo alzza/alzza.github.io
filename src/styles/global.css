@@ -1738,3 +1738,28 @@ code {
   .note-bar { transition: none; }
   .back-to-top { transition: none; }
 }
+
+
+/* Note archive pagination and the compact home entry. */
+.notes-archive-link{display:flex;flex-direction:column;gap:7px;margin:0 0 48px;padding:18px 20px;border:var(--border);background:var(--surface);box-shadow:var(--shadow-sm);text-decoration:none}
+.notes-archive-link:hover{background:var(--yellow);color:var(--black);box-shadow:var(--shadow)}
+.notes-archive-link strong{font:800 19px/1.4 var(--font-heading)}
+.notes-archive-link span{font-size:14px;color:var(--muted)}
+.notes-archive-link:hover span{color:var(--black)}
+.notes-archive-link .notes-archive-go{color:var(--pink);font-weight:800}
+.note-template-link a{display:inline-block;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.notes-list-title{font:800 24px/1.35 var(--font-heading);margin:24px 0 16px;letter-spacing:-.02em}
+.note-page-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 13px;padding:12px 14px;border:var(--border-thin);background:var(--surface)}
+.note-page-controls label{font-weight:750;font-size:14px}
+.note-page-controls select{background:var(--surface);color:var(--text);border:var(--border-thin);min-height:36px;padding:4px 10px;font:700 14px var(--font-body)}
+.note-page-status{margin-left:auto;color:var(--muted);font-size:13px}
+.note-page-nav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 26px}
+.note-page-nav-bottom{margin:0 0 52px}
+.note-page-nav button{min-width:36px;min-height:36px;border:var(--border-thin);background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);font:750 13px var(--font-body);cursor:pointer;padding:5px 9px}
+.note-page-nav button:hover:not(:disabled){background:var(--yellow);color:var(--black)}
+.note-page-nav button.is-current{background:var(--yellow);color:var(--black)}
+.note-page-nav button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.note-page-numbers{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.page-ellipsis{font-size:15px;color:var(--muted);padding:0 3px}
+.note-page-controls{scroll-margin-top:100px}
+@media(max-width:720px){.notes-archive-link{padding:15px}.note-page-status{flex-basis:100%;margin-left:0}.note-page-nav{gap:6px}.note-page-numbers{gap:4px}.note-page-nav button{min-width:33px;min-height:36px;padding:4px 7px}}

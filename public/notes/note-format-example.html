@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko" data-style="clean">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="새 Note Page 작성에 사용하는 표준 UI 및 요소별 참조 예시.">
+<title>Note Page 공통 포맷 예시 | alzza</title>
+<script>try{var st=localStorage.getItem("note-template-style");if(["clean","editorial","product","swiss"].includes(st))document.documentElement.dataset.style=st;var theme=localStorage.getItem("note-template-theme");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch(e){}</script>
+<link rel="stylesheet" href="/note-page-template.css">
+</head>
+<body>
+<header class="header"><div class="page header-inner">
+<a class="brand" href="/notes/">alzza / Note Page</a>
+<div class="tools">
+<div class="mode" role="group" aria-label="밝기 선택">
+<button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+<button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+<button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div>
+<details class="menu"><summary><span class="swatch" data-swatch="clean" id="style-dot"></span><span id="style-selected">Clean</span>⌄</summary>
+<div class="menu-panel" role="group" aria-label="디자인 스타일">
+<button type="button" data-style-choice="clean" aria-pressed="true"><span class="swatch" data-swatch="clean"></span>Clean</button>
+<button type="button" data-style-choice="editorial" aria-pressed="false"><span class="swatch" data-swatch="editorial"></span>Editorial</button>
+<button type="button" data-style-choice="product" aria-pressed="false"><span class="swatch" data-swatch="product"></span>Product</button>
+<button type="button" data-style-choice="swiss" aria-pressed="false"><span class="swatch" data-swatch="swiss"></span>Swiss</button></div></details>
+<details class="menu"><summary>↧ Export ⌄</summary><div class="menu-panel" role="group" aria-label="내보내기">
+<button type="button" data-export-format="png">PNG <small>긴 이미지</small></button>
+<button type="button" data-export-format="webp">WebP <small>용량 절약</small></button>
+<button type="button" data-export-format="jpeg">JPG <small>호환성</small></button><hr>
+<button type="button" data-export-format="print">Print / PDF</button></div></details>
+</div></div></header>
+<main id="note-content" class="page main">
+<article class="note-article">
+<div class="hero">
+<p class="eyebrow">Template / Reference · 2026-11-28</p>
+<h1>Note Page 공통 포맷 예시</h1>
+<p class="lead">실제 연구·설비 데이터가 없는 예시 페이지입니다. 다른 LLM이 새로운 노트를 만들 때 디자인, 표, 체크리스트와 인터랙션을 참고할 수 있도록 마련했습니다.</p>
+<p><span class="tag">#운영</span><span class="tag">#템플릿</span><span class="tag">#디자인</span></p>
+</div>
+<nav class="index" aria-label="본문 목차">
+<a href="#basic">제목과 문단</a><a href="#table">테이블</a><a href="#check">체크리스트</a><a href="#callout">상태 안내</a><a href="#code">코드</a><a href="#interactive">접기와 버튼</a><a href="#rules">작성 규칙</a>
+</nav>
+<section id="basic"><h2>1. 제목, 본문과 강조</h2>
+<p>이 문장은 기본 본문 예시입니다. 문단은 완전한 한국어 문장으로 작성하며, 중요한 판단은 <strong>굵은 글씨</strong>로 강조합니다. 한 단어가 아니라 실제로 확인한 내용을 강조합니다.</p>
+<h3>작은 제목</h3><p>노트의 내용을 한 문서에서 읽기 좋게 정리합니다. 항목 사이의 간격과 구분선은 공통 CSS로 관리합니다.</p>
+<ul><li>확인한 사실은 근거와 함께 적습니다.</li><li>추정과 가설은 사실과 구분합니다.</li><li>결과가 없으면 확인되지 않았다고 적습니다.</li></ul></section>
+<section id="table"><h2>2. 테이블 예시</h2>
+<p>표는 의미가 분명한 열로 구성합니다. 좁은 화면에서는 표 자체를 가로로 스크롤합니다.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">구분</th><th scope="col">기록 항목</th><th scope="col">확인 상태</th><th scope="col">비고</th></tr></thead>
+<tbody><tr><td>측정</td><td>측정 시각과 단위</td><td>확인됨</td><td>예시 데이터입니다.</td></tr><tr><td>설비</td><td>센서의 입력 상태</td><td>확인 중</td><td>실제값이 아닙니다.</td></tr><tr><td>결과</td><td>시험 종료 후 평가</td><td>미확인</td><td>가정하지 않습니다.</td></tr></tbody></table></div>
+</section>
+<section id="check"><h2>3. 체크 표시와 확인 목록</h2>
+<p>아래 체크박스는 클릭할 수 있습니다. 화면에 표시되는 숫자는 선택된 항목 수를 보여줍니다.</p>
+<div class="checklist"><label><input data-example-check type="checkbox"> 입력값과 단위를 확인했습니다.</label>
+<label><input data-example-check type="checkbox"> 시간 순서와 데이터 출처를 확인했습니다.</label>
+<label><input data-example-check type="checkbox"> 사실과 가설을 구분했습니다.</label>
+<label><input data-example-check type="checkbox"> 표와 긴 코드를 모바일에서도 확인했습니다.</label></div>
+<p class="status-line" id="check-result" aria-live="polite"></p></section>
+<section id="callout"><h2>4. 일반 안내, 주의, 완료 표시</h2>
+<div class="callout"><strong>참고</strong><p>이 상자는 설명이나 추가 확인 항목을 알릴 때 사용합니다.</p></div>
+<div class="callout warning"><strong>주의</strong><p>측정하지 않은 값이나 검증하지 않은 원인은 확정된 사실로 기록하지 않습니다.</p></div>
+<div class="callout success"><strong>확인 완료 예시</strong><p>실제 시험이 완료됐을 때 결과와 확인 방법을 함께 기록합니다.</p></div></section>
+<section id="code"><h2>5. 코드와 복사 버튼</h2><p>코드는 빠뜨리지 않고 전체 문자열을 보존합니다. 아래 코드는 실제 PLC 명령이 아닌 표기 예시입니다.</p>
+<div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
+<pre><code>// 노트 작성 규칙을 보여주는 가상 코드입니다.
+const evidence = {
+  observed: true,
+  causalEffectConfirmed: false
+};</code></pre></div></section>
+<section id="interactive"><h2>6. 접기, 링크, 버튼</h2>
+<details><summary>추가 설명 펼치기</summary><p>문서가 길어지는 경우 세부 설명을 이 영역에 넣을 수 있습니다. 인쇄 전에 펼쳐야 내용이 함께 표시됩니다.</p></details>
+<div class="example-panel"><p>버튼 동작 예시입니다. 클릭하면 이 페이지의 공통 안내 문구가 바뀝니다.</p>
+<button class="action-button" type="button" onclick="document.getElementById('demo-response').textContent='버튼을 눌렀습니다. 예시 동작입니다.'">예시 실행</button><p id="demo-response" aria-live="polite">아직 실행하지 않았습니다.</p>
+</div><p><a href="/notes/">노트 목록으로 이동</a> · <a href="https://github.com/alzza/alzza.github.io/blob/main/docs/note-page-format.md">작성 규격 원문 보기</a></p></section>
+<section id="rules"><h2>7. 다른 LLM이 따라야 할 작성 규칙</h2>
+<ol><li>기존 문서의 내용과 근거를 유지하고, 새로운 문서만 이 포맷으로 작성합니다.</li>
+<li>상단에는 System/Light/Dark와 Clean/Editorial/Product/Swiss, Export 메뉴를 넣습니다.</li>
+<li>체크리스트, 표, 안내문, 긴 코드, 펼치기 요소는 이 페이지의 시각적·의미적 구성을 그대로 참고합니다.</li>
+<li>암호로 보호된 문서라면 암호를 풀기 전 본문을 Export하지 않습니다.</li>
+<li>스크롤을 내린 뒤에는 우측 하단에 맨 위로 버튼이 나타나야 합니다.</li></ol>
+<p>참고할 원본 파일: <code>public/notes/note-format-example.html</code>, <code>public/note-page-template.css</code>, <code>public/note-page-template.js</code>, <code>docs/note-page-format.md</code>.</p>
+</section></article></main>
+<footer class="footer"><div class="page">alzza.github.io · <a href="/notes/">노트 목록</a></div></footer>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="맨 위로" tabindex="-1" title="맨 위로">↑</button>
+<div class="toast" id="note-toast" role="status" aria-live="polite" hidden></div>
+<script src="/note-page-template.js" defer></script>
+</body></html>

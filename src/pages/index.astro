@@ -1,9 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
-import { listNotes } from "../lib/notes";
-
-const notes = await listNotes();
 ---
 
 <Base title="alzza" description="공개 프로젝트 목록">
@@ -66,15 +63,11 @@ const notes = await listNotes();
     </section>
 
     <p class="sec-label">Notes</p>
-    <p class="home-note-hint">검색·카드·게시판을 켜고 끄는 버튼은 <a href="/notes/">노트</a> 제목 아래, 노란 칸에 있습니다.</p>
-    {
-      notes.map((note) => (
-        <a class="note-bar" data-tilt href={note.href}>
-          <strong>{note.title}</strong>
-          <span>{note.excerpt}</span>
-        </a>
-      ))
-    }
+    <a class="notes-archive-link" href="/notes/">
+      <strong>노트 기록은 노트 페이지에서 확인하세요.</strong>
+      <span>검색과 태그로 원하는 글을 찾고, 20·30·50개 또는 전체 보기를 선택할 수 있습니다.</span>
+      <span class="notes-archive-go">노트 페이지 열기 →</span>
+    </a>
   </div>
 
   <footer class="site-foot band">
