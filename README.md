@@ -18,6 +18,7 @@ http://localhost:4321
 | 하고 싶은 일 | 파일 |
 |---|---|
 | 노트 추가/수정 | `src/content/notes/이름.md` (홈 목록도 같이 갱신) |
+| **모든 Note Page 공통 UI 규격** | [`docs/note-page-format.md`](docs/note-page-format.md), [`AGENTS.md`](AGENTS.md)의 `모든 Note Page의 공통 형식` |
 | 노트 LD / RLL 그림 | `AGENTS.md`의 `## 노트 LD`를 먼저 읽는다. 새 렌더러를 만들지 않는다 |
 | 홈 타일 | `src/pages/index.astro` |
 | 춘천 일정 | `src/pages/chuncheon/index.astro` |
@@ -30,3 +31,7 @@ http://localhost:4321
 ## 배포
 
 `main` 푸시 → GitHub Actions → Pages. HTML을 루트에 직접 올리지 않는다.
+
+## Note Page 공통 디자인
+
+앞으로 작성하거나 개편하는 모든 Note Page는 [`docs/note-page-format.md`](docs/note-page-format.md)를 기본 형식으로 사용한다. System/Light/Dark와 Clean/Editorial/Product/Swiss 선택, 긴 이미지(PNG/WebP/JPG) 및 Print/PDF 내보내기를 포함한다. 예외가 필요하면 이유를 기록한다.
