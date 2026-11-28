@@ -14,6 +14,18 @@ document.querySelectorAll("[data-style-choice]").forEach(function(b){b.addEventL
 document.querySelectorAll(".menu").forEach(function(m){m.addEventListener("keydown",function(e){if(e.key==="Escape"){m.open=false;m.querySelector("summary").focus()}})});
 document.addEventListener("click",function(e){document.querySelectorAll(".menu[open]").forEach(function(m){if(!m.contains(e.target))m.open=false})});
 function notify(s){toast.textContent=s;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.hidden=true},5000)}
+const highlighter = window.hljs;
+if (highlighter && main) {
+  highlighter.configure({
+    languages: ["bash", "c", "cpp", "csharp", "css", "diff", "go", "java", "javascript",
+      "json", "python", "ruby", "rust", "sql", "xml", "yaml"]
+  });
+  main.querySelectorAll("pre > code").forEach(code => {
+    const explicitLanguage = [...code.classList].find(name => /^lang(?:uage)?-/.test(name));
+    if (explicitLanguage && !highlighter.getLanguage(explicitLanguage.replace(/^lang(?:uage)?-/, ""))) return;
+    highlighter.highlightElement(code);
+  });
+}
 document.querySelectorAll("[data-copy-code]").forEach(function(button){button.addEventListener("click",function(){var code=button.parentElement.querySelector("pre code");if(!code)return;
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code.textContent).then(function(){notify("예시 코드가 복사됐습니다.")}).catch(function(){notify("복사가 제한된 브라우저입니다.")})}
 else notify("복사 기능을 지원하는 브라우저가 필요합니다.");})});

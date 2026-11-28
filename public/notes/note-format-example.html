@@ -36,7 +36,7 @@
 <p><span class="tag">#운영</span><span class="tag">#템플릿</span><span class="tag">#디자인</span></p>
 </div>
 <nav class="index" aria-label="본문 목차">
-<a href="#basic">제목과 문단</a><a href="#table">테이블</a><a href="#check">체크리스트</a><a href="#callout">상태 안내</a><a href="#code">코드</a><a href="#interactive">접기와 버튼</a><a href="#rules">작성 규칙</a>
+<a href="#basic">제목과 문단</a><a href="#table">테이블</a><a href="#check">체크리스트</a><a href="#callout">상태 안내</a><a href="#code">코드</a><a href="#interactive">접기와 버튼</a><a href="#password-example">암호 입력 화면</a><a href="#rules">작성 규칙</a>
 </nav>
 <section id="basic"><h2>1. 제목, 본문과 강조</h2>
 <p>이 문장은 기본 본문 예시입니다. 문단은 완전한 한국어 문장으로 작성하며, 중요한 판단은 <strong>굵은 글씨</strong>로 강조합니다. 한 단어가 아니라 실제로 확인한 내용을 강조합니다.</p>
@@ -58,19 +58,70 @@
 <div class="callout"><strong>참고</strong><p>이 상자는 설명이나 추가 확인 항목을 알릴 때 사용합니다.</p></div>
 <div class="callout warning"><strong>주의</strong><p>측정하지 않은 값이나 검증하지 않은 원인은 확정된 사실로 기록하지 않습니다.</p></div>
 <div class="callout success"><strong>확인 완료 예시</strong><p>실제 시험이 완료됐을 때 결과와 확인 방법을 함께 기록합니다.</p></div></section>
-<section id="code"><h2>5. 코드와 복사 버튼</h2><p>코드는 빠뜨리지 않고 전체 문자열을 보존합니다. 아래 코드는 실제 PLC 명령이 아닌 표기 예시입니다.</p>
+<section id="code"><h2>5. 코드 하이라이팅과 복사</h2>
+<p>코드 블록에 언어를 지정하면 해당 언어의 문법에 맞춰 색을 입힙니다. 언어를 생략하면 자주 쓰이는 언어 중에서 자동으로 찾습니다. 짧은 코드나 여러 문법이 섞인 코드는 <code>class="language-python"</code>처럼 언어를 직접 지정할 수 있습니다.</p>
+<h3>JavaScript · 언어 자동 감지</h3>
 <div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
-<pre><code>// 노트 작성 규칙을 보여주는 가상 코드입니다.
-const evidence = {
-  observed: true,
-  causalEffectConfirmed: false
-};</code></pre></div></section>
+<pre tabindex="0"><code>const checks = ["센서 확인", "기록 저장"];
+const completed = checks.filter(check => check.endsWith("확인"));
+console.log(`완료: ${completed.length}건`);</code></pre></div>
+<h3>Python</h3>
+<div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
+<pre tabindex="0"><code class="language-python">def count_passed(results: list[bool]) -> int:
+    # 통과한 항목의 개수를 반환합니다.
+    return sum(results)
+
+print(count_passed([True, False, True]))</code></pre></div>
+<h3>Bash</h3>
+<div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
+<pre tabindex="0"><code class="language-bash">report="./report.txt"
+if [[ -f "$report" ]]; then
+  printf '%s\n' "보고서가 있습니다."
+fi</code></pre></div>
+<h3>SQL</h3>
+<div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
+<pre tabindex="0"><code class="language-sql">SELECT status, COUNT(*) AS total
+FROM inspections
+WHERE recorded_at >= '2026-11-01'
+GROUP BY status;</code></pre></div>
+<h3>JSON</h3>
+<div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
+<pre tabindex="0"><code class="language-json">{
+  "checked": true,
+  "count": 3,
+  "notes": ["기록 확인"]
+}</code></pre></div>
+<h3>HTML</h3>
+<div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
+<pre tabindex="0"><code class="language-html">&lt;section aria-labelledby="summary"&gt;
+  &lt;h2 id="summary"&gt;점검 결과&lt;/h2&gt;
+&lt;/section&gt;</code></pre></div>
+<h3>CSS</h3>
+<div class="example-panel"><button class="copy-button" type="button" data-copy-code>코드 복사</button>
+<pre tabindex="0"><code class="language-css">.status {
+  display: grid;
+  gap: 12px;
+  color: #236847;
+}</code></pre></div>
+</section>
 <section id="interactive"><h2>6. 접기, 링크, 버튼</h2>
 <details><summary>추가 설명 펼치기</summary><p>문서가 길어지는 경우 세부 설명을 이 영역에 넣을 수 있습니다. 인쇄 전에 펼쳐야 내용이 함께 표시됩니다.</p></details>
 <div class="example-panel"><p>버튼 동작 예시입니다. 클릭하면 이 페이지의 공통 안내 문구가 바뀝니다.</p>
 <button class="action-button" type="button" onclick="document.getElementById('demo-response').textContent='버튼을 눌렀습니다. 예시 동작입니다.'">예시 실행</button><p id="demo-response" aria-live="polite">아직 실행하지 않았습니다.</p>
 </div><p><a href="/notes/">노트 목록으로 이동</a> · <a href="https://github.com/alzza/alzza.github.io/blob/main/docs/note-page-format.md">작성 규격 원문 보기</a></p></section>
-<section id="rules"><h2>7. 다른 LLM이 따라야 할 작성 규칙</h2>
+<section id="password-example"><h2>7. 암호 입력 화면</h2>
+<p>암호를 설정한 노트는 본문을 열기 전에 아래처럼 암호 입력 화면을 표시합니다. 입력란과 버튼은 화면 구성을 보여주는 견본입니다.</p>
+<div class="note-password-preview" aria-label="암호 입력 화면 견본">
+<p class="preview-eyebrow">보호된 노트</p>
+<h3>품질 편차 원인 분석 및 AI 실증 계획</h3>
+<p>본문을 보려면 암호를 입력하세요.</p>
+<label for="preview-password">암호</label>
+<input type="password" id="preview-password" disabled>
+<button type="button" disabled>본문 열기</button>
+<p class="preview-detail">브라우저에서 본문을 복호화합니다.</p>
+</div>
+</section>
+<section id="rules"><h2>8. 다른 LLM이 따라야 할 작성 규칙</h2>
 <ol><li>기존 문서의 내용과 근거를 유지하고, 새로운 문서만 이 포맷으로 작성합니다.</li>
 <li>상단에는 System/Light/Dark와 Clean/Editorial/Product/Swiss, Export 메뉴를 넣습니다.</li>
 <li>체크리스트, 표, 안내문, 긴 코드, 펼치기 요소는 이 페이지의 시각적·의미적 구성을 그대로 참고합니다.</li>
@@ -81,5 +132,6 @@ const evidence = {
 <footer class="footer"><div class="page">alzza.github.io · <a href="/notes/">노트 목록</a></div></footer>
 <button class="back-to-top" id="back-to-top" type="button" aria-label="맨 위로" tabindex="-1" title="맨 위로">↑</button>
 <div class="toast" id="note-toast" role="status" aria-live="polite" hidden></div>
+<script src="/vendor/highlightjs/highlight.min.js" defer></script>
 <script src="/note-page-template.js" defer></script>
 </body></html>
