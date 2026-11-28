@@ -1,0 +1,21 @@
+---
+import type { NoteItem } from "../lib/notes";
+
+interface Props {
+  note: NoteItem;
+}
+
+const { note } = Astro.props;
+---
+
+{note.passwordRequired && (
+  <span class="note-password-label"><span aria-hidden="true">🔒</span> [암호필요]</span>
+)}
+{note.title}
+
+<style>
+  .note-password-label {
+    white-space: nowrap;
+    margin-inline-end: 0.3em;
+  }
+</style>

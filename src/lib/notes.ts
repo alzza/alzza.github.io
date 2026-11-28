@@ -7,6 +7,7 @@ export type NoteItem = {
   excerpt: string;
   kicker: string;
   tags: string[];
+  passwordRequired?: boolean;
 };
 
 const extra: NoteItem[] = [
@@ -45,6 +46,7 @@ export async function listNotes(): Promise<NoteItem[]> {
     excerpt: n.data.excerpt,
     kicker: n.data.kicker || n.data.tags[0] || "노트",
     tags: n.data.tags,
+    passwordRequired: n.data.passwordRequired,
   }));
   return [...fromFiles, ...extra].sort((a, b) => (a.date < b.date ? 1 : -1));
 }

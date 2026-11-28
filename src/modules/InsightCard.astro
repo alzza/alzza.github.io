@@ -1,11 +1,12 @@
 ---
 import type { NoteItem } from "../lib/notes";
+import NoteTitle from "./NoteTitle.astro";
 
 interface Props {
   note: NoteItem;
 }
 const { note } = Astro.props;
-const hay = [note.title, note.excerpt, note.kicker, ...note.tags].join(" ").toLowerCase();
+const hay = [note.title, note.excerpt, note.kicker, ...note.tags, note.passwordRequired ? "[암호필요]" : ""].join(" ").toLowerCase();
 ---
 
 <a
@@ -19,7 +20,7 @@ const hay = [note.title, note.excerpt, note.kicker, ...note.tags].join(" ").toLo
   <div class="insight-tilt" data-tilt-face>
     <div class="insight-inner">
       <span class="insight-kicker">{note.kicker}</span>
-      <h2 class="insight-title">{note.title}</h2>
+      <h2 class="insight-title"><NoteTitle note={note} /></h2>
       <p class="insight-ex">{note.excerpt}</p>
       {
         note.tags.length > 0 && (

@@ -1,5 +1,6 @@
 ---
 import type { NoteItem } from "../lib/notes";
+import NoteTitle from "./NoteTitle.astro";
 
 interface Props {
   notes: NoteItem[];
@@ -15,11 +16,11 @@ const { notes } = Astro.props;
         href={note.href}
         data-note-item
         data-tags={note.tags.join(",")}
-        data-hay={[note.title, note.excerpt, note.kicker, ...note.tags].join(" ").toLowerCase()}
+        data-hay={[note.title, note.excerpt, note.kicker, ...note.tags, note.passwordRequired ? "[암호필요]" : ""].join(" ").toLowerCase()}
       >
         <span class="board-date">{note.date}</span>
         <span>
-          <span class="board-title">{note.title}</span>
+          <span class="board-title"><NoteTitle note={note} /></span>
           <span class="board-ex">
             {note.excerpt}
             {note.tags.length > 0 ? ` #${note.tags.join(" #")}` : ""}

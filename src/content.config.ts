@@ -13,6 +13,7 @@ const notes = defineCollection({
     kicker: z.string().optional(),
     tags: z.array(z.string()).default([]),
     redirect: z.string().optional(),
+    passwordRequired: z.boolean().optional(),
   }),
 });
 
