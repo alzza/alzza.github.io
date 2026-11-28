@@ -53,7 +53,7 @@
 
 ## 독립 HTML 노트의 코드 예시
 
-공통 템플릿에서 코드 하이라이팅을 사용하려면 `/vendor/highlightjs/highlight.min.js`와 `/note-page-template.js`를 이 순서로 `defer`로 불러옵니다. `<pre><code class="language-python">…</code></pre>`처럼 언어를 지정할 수 있습니다. 언어가 없으면 JavaScript, Python, Bash, SQL, JSON, HTML, CSS 등 주요 언어에서 자동으로 감지합니다. `language-plaintext`나 `nohighlight`를 사용하면 색을 입히지 않습니다. 복사 버튼은 원래 코드 문자열을 복사합니다.
+공통 템플릿에서 코드 하이라이팅을 사용하려면 `/vendor/highlightjs/highlight.min.js`와 `/note-page-template.js`를 이 순서로 `defer`로 불러옵니다. 양식 예제의 공통 CSS와 JavaScript 주소에는 `?v=highlight-1`을 붙여 이전 파일이 캐시에 남아 있어도 새 파일을 가져오도록 합니다. `<pre><code class="language-python">…</code></pre>`처럼 언어를 지정할 수 있습니다. 언어가 없으면 JavaScript, Python, Bash, SQL, JSON, HTML, CSS 등 주요 언어에서 자동으로 감지합니다. `language-plaintext`나 `nohighlight`를 사용하면 색을 입히지 않습니다. 복사 버튼은 원래 코드 문자열을 복사합니다.
 
 양식 예제의 암호 입력 화면은 견본입니다. 보호가 필요한 노트에서는 본문 복호화가 성공한 뒤에만 본문을 표시합니다.
 
