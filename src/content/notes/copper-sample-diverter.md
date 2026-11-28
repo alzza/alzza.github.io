@@ -10,15 +10,16 @@ tags: ["자동화", "샘플링", "FreeCAD", "LoRa"]
 
 ## FreeCAD 동작 시연
 
-<figure style="margin-inline:0">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="/images/notes/copper-sample-diverter/poster.webp">
-    <img src="/images/notes/copper-sample-diverter/demo-motion.webp" alt="홀더가 회전하며 S, E, G, R 컵을 차례로 낙하관 아래에 놓고 구리 샘플을 받습니다." width="960" height="720" style="display:block;width:100%;height:auto;background:#202020">
+<figure data-diverter-demo style="margin-inline:0">
+  <picture id="diverter-demo-image">
+    <source media="(prefers-reduced-motion: reduce)" srcset="/images/notes/copper-sample-diverter/demo-poster.png">
+    <img src="/images/notes/copper-sample-diverter/demo-motion.gif" alt="홀더가 회전하며 S, E, G, R 컵을 차례로 낙하관 아래에 놓고 구리 샘플을 받습니다." width="800" height="600" style="display:block;width:100%;height:auto;background:#202020">
   </picture>
-  <figcaption>FreeCAD에서 만든 개념 시연을 움직이는 이미지로 담았습니다. R은 조업자가 수동으로 채취한 샘플을 받는 예시입니다. 컵의 회전과 샘플 낙하를 알아보기 쉽게 시간을 압축했습니다.</figcaption>
+  <button type="button" data-demo-toggle aria-controls="diverter-demo-image" hidden>시연 재생</button>
+  <a href="/images/notes/copper-sample-diverter/demo-motion.gif">GIF 파일 열기</a>
+  <figcaption>FreeCAD로 만든 반복 시연입니다. R은 조업자가 수동으로 채취한 샘플을 받는 예시입니다. 컵의 회전과 샘플 낙하를 알아보기 쉽게 시간을 압축했습니다.</figcaption>
 </figure>
-
-[정지 화면 보기](/images/notes/copper-sample-diverter/poster.webp)
+<script src="/images/notes/copper-sample-diverter/demo-controls.js" defer></script>
 
 ## 한 번 채취할 때 작업 순서
 
