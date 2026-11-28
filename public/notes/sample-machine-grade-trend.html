@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko" data-style="clean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SC#1 끝 체인의 등급과 Reject 판정이 Robot #3 픽업 지시 전에 반영되는지 확인합니다. 복사할 태그와 기록 기준을 담았습니다.">
+<link rel="canonical" href="https://alzza.github.io/notes/sample-machine-grade-trend.html">
+<title>Sample M/C 등급 샘플링 Trend 기록 안내 · alzza</title>
+<script>try{var st=localStorage.getItem("note-template-style");if(["clean","editorial","product","swiss"].includes(st))document.documentElement.dataset.style=st;var theme=localStorage.getItem("note-template-theme");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch(e){}</script>
+<link rel="stylesheet" href="/note-page-template.css?v=highlight-1">
+<style>
+.table-scroll td code {white-space:nowrap;overflow-wrap:normal}
+.copy-row {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.copy-status {color:var(--muted);font-size:13px}
+@media print {.copy-row{display:none}.table-scroll td code{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header class="header"><div class="page header-inner">
+<a class="brand" href="/notes/">alzza / Note Page</a>
+<div class="tools">
+<div class="mode" role="group" aria-label="밝기 선택">
+<button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+<button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+<button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div>
+<details class="menu"><summary><span class="swatch" data-swatch="clean" id="style-dot"></span><span id="style-selected">Clean</span>⌄</summary>
+<div class="menu-panel" role="group" aria-label="디자인 스타일">
+<button type="button" data-style-choice="clean" aria-pressed="true"><span class="swatch" data-swatch="clean"></span>Clean</button>
+<button type="button" data-style-choice="editorial" aria-pressed="false"><span class="swatch" data-swatch="editorial"></span>Editorial</button>
+<button type="button" data-style-choice="product" aria-pressed="false"><span class="swatch" data-swatch="product"></span>Product</button>
+<button type="button" data-style-choice="swiss" aria-pressed="false"><span class="swatch" data-swatch="swiss"></span>Swiss</button></div></details>
+<details class="menu"><summary>↧ Export ⌄</summary><div class="menu-panel" role="group" aria-label="내보내기">
+<button type="button" data-export-format="png">PNG <small>긴 이미지</small></button>
+<button type="button" data-export-format="webp">WebP <small>용량 절약</small></button>
+<button type="button" data-export-format="jpeg">JPG <small>호환성</small></button><hr>
+<button type="button" data-export-format="print">Print / PDF</button></div></details>
+</div></div></header>
+<main id="note-content" class="page main">
+<article class="note-article">
+<div class="hero">
+<p class="eyebrow">설비 점검 · Studio 5000</p>
+<h1>Sample M/C 등급 샘플링 Trend 기록 안내</h1>
+<p class="lead">Robot #3에 픽업 지시가 나가기 전에 SC#1 끝 체인 판의 등급과 Reject 판정이 준비됐는지 확인합니다. 등급 샘플링 기능을 적용하기 전에 기존 운전에서 기록을 받습니다.</p>
+</div>
+<nav class="index" aria-label="본문 목차"><a href="#capture">기록 방법</a><a href="#trend-a">Trend A</a><a href="#trend-b">Trend B</a><a href="#compare">로그 판정</a></nav>
+
+<section id="capture">
+<h2>기록 방법</h2>
+<ol>
+<li>기존 운전에서 정상 이송 1건과 Reject 이송 1건을 기록합니다. 샘플 차례가 자연스럽게 오면 기존 샘플 이송도 1건 남깁니다.</li>
+<li>SC#1 인덱스가 시작하기 전부터 Robot #3가 판을 집어 빠져나올 때까지 기록합니다. 두 Trend의 시간축과 샘플 간격을 맞춥니다.</li>
+<li>화면에는 호기, 태그 범례, 샘플 간격, 시간축이 보이게 합니다. 가능하면 스크린샷과 함께 신호가 담긴 CSV를 저장합니다.</li>
+</ol>
+<div class="callout warning"><strong>기존 운전에서 관찰합니다</strong><p>태그를 강제하거나 Reject·샘플 조건을 바꾸지 않습니다. 태그 이름과 극성은 Cathode1 내보내기에서 확인한 값입니다. 기록할 호기의 Online 프로젝트에서 대응 태그를 먼저 확인합니다.</p></div>
+</section>
+
+<section id="trend-a">
+<h2>Trend A · 끝 체인 이동과 픽업</h2>
+<p>체인이 움직이는 동안 픽업 지시가 들어가는지, 끝 체인에 도착한 판의 등급이 언제 갱신되는지 봅니다.</p>
+<div class="table-scroll" data-copy-columns="Trend A" tabindex="0" role="region" aria-label="Trend A 태그 목록">
+<table><thead><tr><th scope="col">번호</th><th scope="col">태그</th><th scope="col">확인할 값</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>Program:Sheet_Conveyor_1.ic_conveyor_position</code></td><td>엔코더 카운트입니다. 카운트가 더 움직이는지 보고 체인의 정지 시점을 찾습니다.</td></tr>
+<tr><td>2</td><td><code>Program:Sheet_Conveyor_1.i_sheet_not_at_transfer</code></td><td>끝 체인 센서입니다. 기존 로직에서 0이면 픽업 위치에 판이 있다는 뜻입니다.</td></tr>
+<tr><td>3</td><td><code>z_Tracking_Commands[11]</code></td><td>SC#1 추적 갱신 요청입니다. 화면에서 태그 인덱스 값이 11인지 먼저 확인합니다.</td></tr>
+<tr><td>4</td><td><code>Program:Cathode_Tracking.a_cathode[23].Serial</code></td><td>인덱스 직전, 끝 체인 한 칸 앞의 판 번호입니다.</td></tr>
+<tr><td>5</td><td><code>Program:Cathode_Tracking.a_cathode[24].Serial</code></td><td>인덱스 직후, 끝 체인의 판 번호입니다.</td></tr>
+<tr><td>6</td><td><code>z_sc1_R3_Grade</code></td><td>끝 체인 판의 등급입니다. S=1, E=2, G=3, R=4입니다.</td></tr>
+<tr><td>7</td><td><code>Program:Robot3.o_unload_infeed</code></td><td>PLC가 Robot #3에 보낸 픽업 지시입니다. 이 신호가 켜질 때를 비교 기준으로 잡습니다.</td></tr>
+<tr><td>8</td><td><code>Program:Robot3.i_gripper_closed</code></td><td>로봇에서 돌아온 그리퍼 닫힘 신호입니다.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="trend-b">
+<h2>Trend B · Reject와 샘플 선택</h2>
+<p>같은 판 번호와 픽업 지시를 기준으로 A와 B를 맞춥니다. Reject 표지, PLC 내부 명령, 로봇으로 나간 출력은 각각 시점을 확인합니다.</p>
+<div class="table-scroll" data-copy-columns="Trend B" tabindex="0" role="region" aria-label="Trend B 태그 목록">
+<table><thead><tr><th scope="col">번호</th><th scope="col">태그</th><th scope="col">확인할 값</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>Program:Cathode_Tracking.a_cathode[24].Serial</code></td><td>Trend A와 같은 판을 찾는 데 씁니다.</td></tr>
+<tr><td>2</td><td><code>Program:Robot3.o_unload_infeed</code></td><td>Trend A와 같은 픽업 시점을 찾는 데 씁니다.</td></tr>
+<tr><td>3</td><td><code>z_sc1_R3_Grade</code></td><td>픽업 지시 직전 PLC가 읽은 등급입니다.</td></tr>
+<tr><td>4</td><td><code>z_Sheet1_CV_Last_Reject</code></td><td>끝 체인 판에 기록된 Reject 표지입니다.</td></tr>
+<tr><td>5</td><td><code>Program:Robot3.z_reject_pre</code></td><td>SC#1 이동 중의 Reject 예고입니다.</td></tr>
+<tr><td>6</td><td><code>Program:Robot3.Reject_Start_Cmd</code></td><td>PLC 내부의 Reject 시작 명령입니다.</td></tr>
+<tr><td>7</td><td><code>Program:Robot3.o_Reject_Enable</code></td><td>로봇으로 나간 Reject 출력입니다.</td></tr>
+<tr><td>8</td><td><code>Program:Robot3.o_punch_enabled</code></td><td>로봇으로 나간 샘플링 선택 신호입니다.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="compare">
+<h2>로그에서 보는 순서</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="로그 판정 기준">
+<table><thead><tr><th scope="col">비교</th><th scope="col">판정 기준</th></tr></thead><tbody>
+<tr><td>같은 판인지</td><td>인덱스 전 <code>[23]</code> 판 번호가 인덱스 후 <code>[24]</code>에 들어왔는지 봅니다. 같은 번호가 반복되면 등급이 다른 연속 판으로 다시 대조합니다.</td></tr>
+<tr><td>등급이 제때 들어왔는지</td><td>끝 위치 등급이 바뀐 시각과 픽업 지시가 켜진 시각을 비교합니다. 그리퍼가 닫히기 전에만 맞았다는 기록으로는 샘플 경로를 정할 때 이미 맞았는지 알 수 없습니다.</td></tr>
+<tr><td>Reject 결정을 언제 했는지</td><td>Reject 판에서는 내부 명령과 로봇 출력이 픽업 지시 전후 언제 켜졌는지 봅니다. 기존 샘플 판에서는 샘플 선택 출력이 픽업 지시보다 먼저 켜졌는지 봅니다.</td></tr>
+<tr><td>체인이 언제 멈췄는지</td><td>엔코더가 멈춘 시점과 픽업 지시, 그리퍼 닫힘을 나란히 놓습니다. 로봇이 먼저 접근한 시점과 실제로 집은 시점을 구분합니다.</td></tr>
+</tbody></table></div>
+<p>두 신호가 같은 샘플에 바뀌면 그 기록만으로 선후를 정하지 않습니다. 추적 요청처럼 빨리 켜졌다 꺼지는 신호는 Trend에서 빠질 수 있으므로, 1이 찍히지 않았다는 이유만으로 미실행으로 판정하지 않습니다.</p>
+<div class="callout"><strong>로그를 받은 뒤</strong><p>픽업 지시 전에 같은 판의 등급과 Reject 판단이 끝난 기록부터 찾습니다. 선후가 아직 확실하지 않으면 추적 완료를 한 번 더 기록하는 방법을 검토한 뒤 LD/ST 초안에 반영합니다.</p></div>
+</section>
+</article>
+</main>
+<footer class="footer"><div class="page"><a href="/notes/">노트 목록</a></div></footer>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="맨 위로" tabindex="-1" title="맨 위로">↑</button>
+<div class="toast" id="note-toast" role="status" aria-live="polite" hidden></div>
+<script>
+    if (navigator.clipboard?.writeText) {
+      for (const box of document.querySelectorAll("[data-copy-columns]")) {
+        const controls = document.createElement("div");
+        controls.className = "copy-row";
+        const status = document.createElement("span");
+        status.className = "copy-status";
+        status.setAttribute("role", "status");
+        for (const [index, label] of box.dataset.copyColumns.split("|").entries()) {
+          const rows = [...box.querySelectorAll("tbody tr")];
+          const tags = rows.map(row => row.cells[index + 1].querySelector("code").textContent);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "copy-button";
+          button.textContent = label + " 태그 복사";
+          button.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(tags.join("\n"));
+              status.textContent = label + " 태그 " + tags.length + "개를 복사했습니다.";
+            } catch {
+              status.textContent = "복사 권한을 확인하거나 표에서 태그를 직접 선택하세요.";
+            }
+          });
+          controls.append(button);
+        }
+        controls.append(status);
+        box.before(controls);
+      }
+    }
+  </script>
+<script src="/note-page-template.js?v=drop-1" defer></script>
+</body>
+</html>
