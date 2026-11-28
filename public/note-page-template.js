@@ -30,7 +30,7 @@ document.querySelectorAll("[data-copy-code]").forEach(function(button){button.ad
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code.textContent).then(function(){notify("예시 코드가 복사됐습니다.")}).catch(function(){notify("복사가 제한된 브라우저입니다.")})}
 else notify("복사 기능을 지원하는 브라우저가 필요합니다.");})});
 var checks=[].slice.call(document.querySelectorAll("[data-example-check]"));var checkOutput=document.getElementById("check-result");
-function checkCount(){var done=checks.filter(function(c){return c.checked}).length;checkOutput.textContent=done+" / "+checks.length+"개 확인";}checks.forEach(function(c){c.addEventListener("change",checkCount)});checkCount();
+function checkCount(){if(!checkOutput)return;var done=checks.filter(function(c){return c.checked}).length;checkOutput.textContent=done+" / "+checks.length+"개 확인";}checks.forEach(function(c){c.addEventListener("change",checkCount)});checkCount();
 var topBtn=document.getElementById("back-to-top");
 function scrollState(){var visible=window.scrollY>300;topBtn.classList.toggle("is-visible",visible);topBtn.tabIndex=visible?0:-1}
 addEventListener("scroll",scrollState,{passive:true});scrollState();
@@ -51,13 +51,13 @@ clone.querySelectorAll("script,button,input,select,textarea,[hidden],.copy-butto
 snap.appendChild(clone);
 var xml=new XMLSerializer().serializeToString(snap);
 var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+h+'"><foreignObject x="0" y="0" width="100%" height="100%">'+xml+"</foreignObject></svg>";
-var svgUrl=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"})),img=new Image();
-try{img.src=svgUrl;await img.decode();var scale=Math.min(2,16384/width,16384/h,Math.sqrt(85000000/(width*h))),canvas=document.createElement("canvas");
+var img=new Image();
+// Chromium treats a blob SVG with foreignObject as cross-origin on canvas.
+img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();var scale=Math.min(2,16384/width,16384/h,Math.sqrt(85000000/(width*h))),canvas=document.createElement("canvas");
 canvas.width=Math.floor(width*scale);canvas.height=Math.floor(h*scale);
 var ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
 ctx.fillStyle=getComputedStyle(document.body).backgroundColor;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
-return await new Promise(function(resolve,reject){canvas.toBlob(function(blob){blob?resolve(blob):reject(Error("이미지 생성 실패"))},"image/"+format,.92)})}
-finally{URL.revokeObjectURL(svgUrl)}
+return await new Promise(function(resolve,reject){canvas.toBlob(function(blob){blob?resolve(blob):reject(Error("이미지 생성 실패"))},"image/"+format,.92)});
 }
 document.querySelectorAll("[data-export-format]").forEach(function(b){b.addEventListener("click",async function(){b.closest("details").open=false;var format=b.dataset.exportFormat;
 if(format==="print"){window.print();return}
