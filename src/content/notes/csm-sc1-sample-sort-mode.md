@@ -1,7 +1,7 @@
 ---
-title: SC#1 샘플 슈트 분류모드 1단계 설계
+title: SC#1 분류모드 현장 적용 간결본 v5.4
 date: "2026-12-01"
-excerpt: 기존 슈트로 하루 한 등급의 샘플을 모으는 분류모드 설계입니다. 본문을 보려면 암호를 입력하세요.
+excerpt: 현장 적용 순서, 수정 전후 LD와 Neutral Text, 수동 등록용 CSV를 담았습니다. 본문을 보려면 암호를 입력하세요.
 kicker: PLC
 tags: ["PLC", "SC1", "샘플링", "분류모드"]
 passwordRequired: true
