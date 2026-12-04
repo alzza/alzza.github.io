@@ -1,7 +1,7 @@
 ---
-title: SC#1 분류모드 현장 적용 간결본 v5.4
+title: "CSM#1 샘플 분류모드 수정안"
 date: "2026-12-01"
-excerpt: 현장 적용 순서, 수정 전후 LD와 Neutral Text, 수동 등록용 CSV를 담았습니다. 본문을 보려면 암호를 입력하세요.
+excerpt: 샘플 방식과 화면 작화, 현장 적용 순서를 담은 암호 보호 노트입니다.
 kicker: PLC
 tags: ["PLC", "SC1", "샘플링", "분류모드"]
 passwordRequired: true
