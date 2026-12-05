@@ -1,7 +1,7 @@
 ---
-title: "CSM#1 샘플 분류 · 최종 시안과 시험 결과"
-date: "2026-12-05"
-excerpt: 샘플 분류 HMI 시안, 제어 로직과 오프라인 시험 결과를 정리했습니다.
+title: "CSM#1 샘플 분류 현장 적용서"
+date: "2026-12-06"
+excerpt: 샘플 분류 HMI 조작, 태그 가져오기, 변경 전후 LD와 오프라인 시험을 담은 현장 적용서입니다.
 kicker: 설비 개선
 tags: ["PLC", "HMI", "샘플 분류"]
 passwordRequired: true
