@@ -1,0 +1,618 @@
+{
+  "title": "차량관리 주간 리포트 · 2026-12-06",
+  "date": "2026-12-07",
+  "excerpt": "주행 303.5 km(27회), 충전 68.65 kWh·실질 약 6,368원(21.0원/km), 효율 146.9 Wh/km. 휘발유 환산 88.3 km/L.",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "risk_level": "normal",
+  "distance_km": 303.5,
+  "charging_kwh": 68.65,
+  "capacity_kwh": 55.04,
+  "degradation_percent": -5.4,
+  "monthly_summary": [
+    {
+      "month": "2025-12",
+      "max_discharge_power_kw": 211,
+      "max_peak_power_speed_kmh": 106,
+      "capacity_kwh": 58.88,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-01",
+      "max_discharge_power_kw": null,
+      "max_peak_power_speed_kmh": 92,
+      "capacity_kwh": 58.72,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-02",
+      "max_discharge_power_kw": null,
+      "max_peak_power_speed_kmh": 161,
+      "capacity_kwh": 58.62,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-03",
+      "max_discharge_power_kw": null,
+      "max_peak_power_speed_kmh": 106,
+      "capacity_kwh": 58.27,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-04",
+      "max_discharge_power_kw": null,
+      "max_peak_power_speed_kmh": 95,
+      "capacity_kwh": 57.58,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-05",
+      "max_discharge_power_kw": null,
+      "max_peak_power_speed_kmh": 137,
+      "capacity_kwh": 58.05,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-06",
+      "max_discharge_power_kw": null,
+      "max_peak_power_speed_kmh": 113,
+      "capacity_kwh": 56.87,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-07",
+      "max_discharge_power_kw": null,
+      "max_peak_power_speed_kmh": 105,
+      "capacity_kwh": 54.8,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-08",
+      "max_discharge_power_kw": 217,
+      "max_peak_power_speed_kmh": 138,
+      "capacity_kwh": 56.51,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-09",
+      "max_discharge_power_kw": 220,
+      "max_peak_power_speed_kmh": 121,
+      "capacity_kwh": 56.12,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-10",
+      "max_discharge_power_kw": 218,
+      "max_peak_power_speed_kmh": 113,
+      "capacity_kwh": 56.25,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-11",
+      "max_discharge_power_kw": 182,
+      "max_peak_power_speed_kmh": 116,
+      "capacity_kwh": 55.8,
+      "data_quality": "available"
+    },
+    {
+      "month": "2026-12",
+      "max_discharge_power_kw": 125,
+      "max_peak_power_speed_kmh": null,
+      "capacity_kwh": 55.04,
+      "data_quality": "available"
+    }
+  ],
+  "weekly_power_events": [],
+  "daily_metrics": [
+    {
+      "date": "2026-11-30",
+      "distance_km": 45.3,
+      "charging_kwh": 27.9
+    },
+    {
+      "date": "2026-12-01",
+      "distance_km": 1.9,
+      "charging_kwh": 0
+    },
+    {
+      "date": "2026-12-02",
+      "distance_km": 73.2,
+      "charging_kwh": 0
+    },
+    {
+      "date": "2026-12-03",
+      "distance_km": 63.5,
+      "charging_kwh": 0
+    },
+    {
+      "date": "2026-12-04",
+      "distance_km": 48.3,
+      "charging_kwh": 36.9
+    },
+    {
+      "date": "2026-12-05",
+      "distance_km": 46.0,
+      "charging_kwh": 0
+    },
+    {
+      "date": "2026-12-06",
+      "distance_km": 25.3,
+      "charging_kwh": 0
+    }
+  ],
+  "capacity_trend": [
+    {
+      "month": "2025-12",
+      "capacity_kwh": 58.88,
+      "session_count": 13,
+      "ma3_kwh": 58.55
+    },
+    {
+      "month": "2026-01",
+      "capacity_kwh": 58.72,
+      "session_count": 12,
+      "ma3_kwh": 58.72
+    },
+    {
+      "month": "2026-02",
+      "capacity_kwh": 58.62,
+      "session_count": 10,
+      "ma3_kwh": 58.72
+    },
+    {
+      "month": "2026-03",
+      "capacity_kwh": 58.27,
+      "session_count": 9,
+      "ma3_kwh": 58.62
+    },
+    {
+      "month": "2026-04",
+      "capacity_kwh": 57.58,
+      "session_count": 7,
+      "ma3_kwh": 58.27
+    },
+    {
+      "month": "2026-05",
+      "capacity_kwh": 58.05,
+      "session_count": 15,
+      "ma3_kwh": 58.05
+    },
+    {
+      "month": "2026-06",
+      "capacity_kwh": 56.87,
+      "session_count": 6,
+      "ma3_kwh": 57.58
+    },
+    {
+      "month": "2026-07",
+      "capacity_kwh": 54.8,
+      "session_count": 9,
+      "ma3_kwh": 56.87
+    },
+    {
+      "month": "2026-08",
+      "capacity_kwh": 56.51,
+      "session_count": 10,
+      "ma3_kwh": 56.51
+    },
+    {
+      "month": "2026-09",
+      "capacity_kwh": 56.12,
+      "session_count": 8,
+      "ma3_kwh": 56.12
+    },
+    {
+      "month": "2026-10",
+      "capacity_kwh": 56.25,
+      "session_count": 14,
+      "ma3_kwh": 56.25
+    },
+    {
+      "month": "2026-11",
+      "capacity_kwh": 55.8,
+      "session_count": 8,
+      "ma3_kwh": 56.12
+    },
+    {
+      "month": "2026-12",
+      "capacity_kwh": 55.04,
+      "session_count": 1,
+      "ma3_kwh": 55.8
+    }
+  ],
+  "acceleration_week": {
+    "threshold_kw": 180,
+    "secondary_threshold_kw": 200,
+    "event_count": 0,
+    "secondary_event_count": 0,
+    "max_discharge_power_kw": 125,
+    "avg_peak_power_speed_kmh": null,
+    "max_peak_power_speed_kmh": null,
+    "covered_distance_km": 303.5,
+    "events_per_1000km": 0.0,
+    "data_quality": "available"
+  },
+  "acceleration_trend": [
+    {
+      "month": "2025-12",
+      "events_180kw": 14,
+      "events_200kw": 3,
+      "avg_peak_power_speed_kmh": 88.6,
+      "max_peak_power_speed_kmh": 106,
+      "covered_distance_km": 2360.5,
+      "events_per_1000km": 5.9
+    },
+    {
+      "month": "2026-01",
+      "events_180kw": 3,
+      "events_200kw": 1,
+      "avg_peak_power_speed_kmh": 90.3,
+      "max_peak_power_speed_kmh": 92,
+      "covered_distance_km": 1710.4,
+      "events_per_1000km": 1.8
+    },
+    {
+      "month": "2026-02",
+      "events_180kw": 13,
+      "events_200kw": 3,
+      "avg_peak_power_speed_kmh": 95.7,
+      "max_peak_power_speed_kmh": 161,
+      "covered_distance_km": 1372.4,
+      "events_per_1000km": 9.5
+    },
+    {
+      "month": "2026-03",
+      "events_180kw": 15,
+      "events_200kw": 3,
+      "avg_peak_power_speed_kmh": 93.1,
+      "max_peak_power_speed_kmh": 106,
+      "covered_distance_km": 2078.0,
+      "events_per_1000km": 7.2
+    },
+    {
+      "month": "2026-04",
+      "events_180kw": 5,
+      "events_200kw": 2,
+      "avg_peak_power_speed_kmh": 86.4,
+      "max_peak_power_speed_kmh": 95,
+      "covered_distance_km": 1273.7,
+      "events_per_1000km": 3.9
+    },
+    {
+      "month": "2026-05",
+      "events_180kw": 21,
+      "events_200kw": 4,
+      "avg_peak_power_speed_kmh": 98.9,
+      "max_peak_power_speed_kmh": 137,
+      "covered_distance_km": 3016.5,
+      "events_per_1000km": 7.0
+    },
+    {
+      "month": "2026-06",
+      "events_180kw": 22,
+      "events_200kw": 10,
+      "avg_peak_power_speed_kmh": 94.3,
+      "max_peak_power_speed_kmh": 113,
+      "covered_distance_km": 901.6,
+      "events_per_1000km": 24.4
+    },
+    {
+      "month": "2026-07",
+      "events_180kw": 9,
+      "events_200kw": 0,
+      "avg_peak_power_speed_kmh": 91.8,
+      "max_peak_power_speed_kmh": 105,
+      "covered_distance_km": 1036.5,
+      "events_per_1000km": 8.7
+    },
+    {
+      "month": "2026-08",
+      "events_180kw": 15,
+      "events_200kw": 5,
+      "avg_peak_power_speed_kmh": 122.1,
+      "max_peak_power_speed_kmh": 138,
+      "covered_distance_km": 1851.8,
+      "events_per_1000km": 8.1
+    },
+    {
+      "month": "2026-09",
+      "events_180kw": 8,
+      "events_200kw": 2,
+      "avg_peak_power_speed_kmh": 100.9,
+      "max_peak_power_speed_kmh": 121,
+      "covered_distance_km": 1212.2,
+      "events_per_1000km": 6.6
+    },
+    {
+      "month": "2026-10",
+      "events_180kw": 13,
+      "events_200kw": 5,
+      "avg_peak_power_speed_kmh": 96.5,
+      "max_peak_power_speed_kmh": 113,
+      "covered_distance_km": 2643.8,
+      "events_per_1000km": 4.9
+    },
+    {
+      "month": "2026-11",
+      "events_180kw": 4,
+      "events_200kw": 0,
+      "avg_peak_power_speed_kmh": 93.3,
+      "max_peak_power_speed_kmh": 116,
+      "covered_distance_km": 1169.1,
+      "events_per_1000km": 3.6
+    },
+    {
+      "month": "2026-12",
+      "events_180kw": 0,
+      "events_200kw": 0,
+      "avg_peak_power_speed_kmh": null,
+      "max_peak_power_speed_kmh": null,
+      "covered_distance_km": 258.2,
+      "events_per_1000km": 0.0
+    }
+  ],
+  "tags": [
+    "TeslaMate",
+    "차량관리",
+    "주간리포트",
+    "충전비용",
+    "효율"
+  ],
+  "observation_note": "이번 주는 주행 366.5→303.5 km(27회), 평균 속도 약 43.0 km/h, 효율은 152.1→146.9 Wh/km였습니다. 주차 중 소모는 하루 약 5.2%였습니다. 충전은 집 1회와 회사 1회였고 급속충전·슈퍼차저는 없었습니다. 실질 충전비는 약 6,368원(21.0원/km)이며 회사 충전은 미터값이 없어 추정했습니다. 180 kW 이상 구간은 없었습니다. 월별 추정 가용용량 중앙값은 11월 55.8 kWh, 12월(진행 중, 1회) 55.04 kWh로 추세만 관찰하며 원인을 단정하지 않습니다.",
+  "week_compare": {
+    "prior_week_end": "2026-11-29",
+    "distance_km_delta": -63.0,
+    "charging_kwh_delta": -0.4,
+    "capacity_kwh_delta": null,
+    "events_180_delta": -1,
+    "events_per_1000km_delta": -2.7,
+    "max_discharge_power_kw_delta": null,
+    "wh_per_km_delta": -5.2,
+    "drive_count_delta": -5,
+    "cost_krw_delta": -9
+  },
+  "report_version": "2026-11-11.4",
+  "drive_summary": {
+    "distance_km": 303.5,
+    "drive_count": 27,
+    "drive_time_min": 423,
+    "avg_speed_kmh": 43.0,
+    "max_speed_kmh": 134,
+    "longest_drive_km": 40.4,
+    "longest_drive_date": "2026-12-03"
+  },
+  "lifetime_totals": {
+    "as_of": "2026-12-06",
+    "odometer_km": 54468.7,
+    "drive_count": 4453,
+    "charge_count": 509,
+    "charged_kwh": 12305.1
+  },
+  "charging_cost": {
+    "week": {
+      "home_kwh": 27.88,
+      "home_gross_krw": 4600,
+      "home_card_points_krw": 1840,
+      "home_cost_krw": 2760,
+      "work_kwh": 40.77,
+      "work_discount_krw": 8419,
+      "work_cost_krw": 3608,
+      "fast_kwh": 0,
+      "fast_gross_krw": 0,
+      "fast_card_points_krw": 0,
+      "fast_cost_krw": 0,
+      "super_kwh": 0,
+      "super_gross_krw": 0,
+      "super_credit_used_krw": 0,
+      "super_cost_krw": 0,
+      "other_ac_kwh": 0,
+      "total_kwh": 68.65,
+      "total_cost_krw": 6368,
+      "green_points_krw": 1840,
+      "cost_per_km_krw": 21.0
+    },
+    "months": [
+      {
+        "home_kwh": 147.84,
+        "home_gross_krw": 24394,
+        "home_card_points_krw": 9757,
+        "home_cost_krw": 14637,
+        "work_kwh": 143.26,
+        "work_discount_krw": 29585,
+        "work_cost_krw": 12679,
+        "fast_kwh": 0,
+        "fast_gross_krw": 0,
+        "fast_card_points_krw": 0,
+        "fast_cost_krw": 0,
+        "super_kwh": 0,
+        "super_gross_krw": 0,
+        "super_credit_used_krw": 0,
+        "super_cost_krw": 0,
+        "other_ac_kwh": 0,
+        "total_kwh": 291.08,
+        "total_cost_krw": 27316,
+        "green_points_krw": 9757,
+        "month": "2026-11",
+        "work_discount_cap_krw": 30000,
+        "green_points_cap_krw": 20000
+      },
+      {
+        "home_kwh": 0,
+        "home_gross_krw": 0,
+        "home_card_points_krw": 0,
+        "home_cost_krw": 0,
+        "work_kwh": 40.77,
+        "work_discount_krw": 8419,
+        "work_cost_krw": 3608,
+        "fast_kwh": 0,
+        "fast_gross_krw": 0,
+        "fast_card_points_krw": 0,
+        "fast_cost_krw": 0,
+        "super_kwh": 0,
+        "super_gross_krw": 0,
+        "super_credit_used_krw": 0,
+        "super_cost_krw": 0,
+        "other_ac_kwh": 0,
+        "total_kwh": 40.77,
+        "total_cost_krw": 3608,
+        "green_points_krw": 0,
+        "month": "2026-12",
+        "work_discount_cap_krw": 30000,
+        "green_points_cap_krw": 20000
+      }
+    ],
+    "rates": {
+      "home_krw_per_kwh": 165,
+      "home_krw_per_kwh_from_2027_03": 280,
+      "work_krw_per_kwh": 295,
+      "work_card_discount_pct": 70,
+      "work_discount_cap_krw_per_month": 30000,
+      "fast_krw_per_kwh": 380,
+      "green_card_points_pct": 40,
+      "green_card_points_cap_krw_per_month": 20000,
+      "supercharger_krw_per_kwh": 339
+    },
+    "note": "슈퍼차저는 charge_energy_used × 339원/kWh로 추정하고, 테슬라 크레딧을 먼저 차감한 뒤 남은 금액만 현금 부담으로 봅니다. 2026-11-11 이전 슈퍼차저 세션은 현재 잔액에서 소급 차감하지 않습니다. 슈퍼차저에는 그린카드 적립을 적용하지 않습니다. 집과 급속충전은 충전량(charge_energy_added) 기준 추정이라 실제 결제액은 5~10% 더 나올 수 있습니다. 회사는 삼성 iD EV 카드 70% 결제일할인(월 3만원 한도), 집과 급속충전은 롯데 어디로든 그린카드 X LOCA 에코머니 40% 적립(집+급속 합산 월 2만 포인트 한도, 충전 순서대로 적용)을 실질 비용에서 뺐습니다. 두 카드 모두 전월실적 60만원 이상을 가정했고, 충전요금이 아파트 관리비에 포함돼 청구되면 적립되지 않습니다.",
+    "monthly_history": [
+      {
+        "month": "2026-09",
+        "total_cost_krw": 27049,
+        "distance_km": 1212.2,
+        "cost_per_km_krw": 22.3
+      },
+      {
+        "month": "2026-10",
+        "total_cost_krw": 94646,
+        "distance_km": 2643.8,
+        "cost_per_km_krw": 35.8
+      },
+      {
+        "month": "2026-11",
+        "total_cost_krw": 27316,
+        "distance_km": 1169.1,
+        "cost_per_km_krw": 23.4
+      }
+    ],
+    "monthly_avg_cost_krw": 49670,
+    "monthly_avg_months": 3,
+    "cards": {
+      "home": "롯데 어디로든 그린카드 X LOCA (에코머니 40% 적립)",
+      "work": "삼성 iD EV 카드 (70% 결제일할인)",
+      "fast": "롯데 어디로든 그린카드 X LOCA (에코머니 40% 적립)",
+      "supercharger": "테슬라 계정 (크레딧 선차감)"
+    },
+    "tesla_credit_balance_krw": 113148,
+    "tesla_credit_as_of": "2026-11-11"
+  },
+  "efficiency": {
+    "wh_per_km": 146.9,
+    "prior_wh_per_km": 152.1,
+    "wh_per_km_delta": -5.2,
+    "parked_drain_pct_per_day": 5.2,
+    "prior_parked_drain_pct_per_day": 7.2,
+    "method": "정격 주행가능거리 사용량 × 차량 효율 ÷ 주행거리, 주차 소모는 2시간 이상·충전 없는 주차 구간 기준"
+  },
+  "battery_condition": {
+    "range_at_100_trend": [
+      {
+        "week_start": "2026-09-28",
+        "range_at_100_km": 372.0,
+        "ma4_km": 369.6
+      },
+      {
+        "week_start": "2026-10-05",
+        "range_at_100_km": 369.2,
+        "ma4_km": 369.1
+      },
+      {
+        "week_start": "2026-10-12",
+        "range_at_100_km": 372.8,
+        "ma4_km": 370.4
+      },
+      {
+        "week_start": "2026-10-19",
+        "range_at_100_km": 371.0,
+        "ma4_km": 371.2
+      },
+      {
+        "week_start": "2026-10-26",
+        "range_at_100_km": 372.6,
+        "ma4_km": 371.4
+      },
+      {
+        "week_start": "2026-11-02",
+        "range_at_100_km": 372.3,
+        "ma4_km": 372.2
+      }
+    ],
+    "avg_charge_end_soc_pct": 100.0,
+    "high_power_drive_count": 0,
+    "high_power_threshold_kw": 180,
+    "high_power_peak_kw": null,
+    "dc_fast_charge_count": 0,
+    "dc_fast_charge_threshold_kw": 25,
+    "note": "월별 추정 가용용량 중앙값 추세만 보여줍니다. 온도·충전 조건에 따라 흔들리며 열화나 원인을 확정하지 않습니다.",
+    "capacity_median_kwh": 55.04,
+    "baseline_capacity_kwh": 58.21,
+    "baseline_month": "2025-11",
+    "vs_baseline_pct": -5.4,
+    "vs_prior_quarter_kwh": -1.08,
+    "method": "종료된 충전 세션 중 SOC 상승 30%p 이상만 사용, 용량=충전량÷ΔSOC×100의 월 중앙값. 직전 분기는 7~9월 월 중앙값의 중앙값. 추정 지표이며 원인을 단정하지 않습니다."
+  },
+  "vehicle_info": {
+    "software_version": "2026.38.3.2",
+    "update_history": [
+      {
+        "version": "2026.38.3.2",
+        "date": "2026-11-05"
+      },
+      {
+        "version": "2026.32.7",
+        "date": "2026-10-13"
+      },
+      {
+        "version": "2026.26.6.1",
+        "date": "2026-09-22"
+      },
+      {
+        "version": "2026.20.6.1",
+        "date": "2026-07-22"
+      },
+      {
+        "version": "2026.2.6",
+        "date": "2026-03-20"
+      },
+      {
+        "version": "2025.44.25.3",
+        "date": "2025-12-19"
+      },
+      {
+        "version": "2025.44.3",
+        "date": "2025-12-02"
+      }
+    ]
+  },
+  "gasoline_equivalent": {
+    "gasoline_price_krw_per_l": 1852.68,
+    "price_date": "2026-12-06",
+    "price_source": "오피넷 전국 평균 보통휘발유",
+    "reference_km_per_l": 12,
+    "week": {
+      "distance_km": 303.5,
+      "charging_cost_krw": 6368,
+      "km_per_l_equiv": 88.3,
+      "l_per_100km_equiv": 1.13,
+      "gasoline_car_cost_krw": 46857,
+      "savings_krw": 40489
+    },
+    "month": {
+      "month": "2026-11",
+      "distance_km": 1169.1,
+      "charging_cost_krw": 27316,
+      "km_per_l_equiv": 79.3,
+      "l_per_100km_equiv": 1.26,
+      "gasoline_car_cost_krw": 180497,
+      "savings_krw": 153181
+    }
+  }
+}
