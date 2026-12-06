@@ -11,13 +11,6 @@
   "degradation_percent": -5.4,
   "monthly_summary": [
     {
-      "month": "2025-12",
-      "max_discharge_power_kw": 211,
-      "max_peak_power_speed_kmh": 106,
-      "capacity_kwh": 58.88,
-      "data_quality": "available"
-    },
-    {
       "month": "2026-01",
       "max_discharge_power_kw": null,
       "max_peak_power_speed_kmh": 92,
@@ -142,12 +135,6 @@
   ],
   "capacity_trend": [
     {
-      "month": "2025-12",
-      "capacity_kwh": 58.88,
-      "session_count": 13,
-      "ma3_kwh": 58.55
-    },
-    {
       "month": "2026-01",
       "capacity_kwh": 58.72,
       "session_count": 12,
@@ -233,15 +220,6 @@
     "data_quality": "available"
   },
   "acceleration_trend": [
-    {
-      "month": "2025-12",
-      "events_180kw": 14,
-      "events_200kw": 3,
-      "avg_peak_power_speed_kmh": 88.6,
-      "max_peak_power_speed_kmh": 106,
-      "covered_distance_km": 2360.5,
-      "events_per_1000km": 5.9
-    },
     {
       "month": "2026-01",
       "events_180kw": 3,
