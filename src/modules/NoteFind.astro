@@ -1,0 +1,28 @@
+---
+interface Props {
+  tags: string[];
+  total: number;
+}
+const { tags, total } = Astro.props;
+---
+
+<div data-note-find>
+  <label>
+    <span class="visually-hidden">노트 검색</span>
+    <input class="find-q" type="search" data-note-q placeholder={`제목이나 주제로 글 ${total}개를 찾아보세요`} autocomplete="off" />
+  </label>
+  {
+    tags.length > 0 && (
+      <p class="topics" data-tag-row>
+        {tags.map((t) => (
+          <button class="topic" type="button" data-tag={t} aria-pressed="false">{t}</button>
+        ))}
+      </p>
+    )
+  }
+  <p class="find-status" data-note-status role="status" aria-live="polite" hidden></p>
+  <div class="find-empty" data-note-empty hidden>
+    <h2>맞는 글이 없습니다</h2>
+    <p>검색어를 줄이거나 주제를 다시 골라 보세요.</p>
+  </div>
+</div>
