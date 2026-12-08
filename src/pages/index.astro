@@ -5,12 +5,12 @@ import NoteIndex from "../modules/NoteIndex.astro";
 import NoteFind from "../modules/NoteFind.astro";
 import NoteTitle from "../modules/NoteTitle.astro";
 import { listNotes } from "../lib/notes";
-import { latestOpenNote } from "../lib/latest-note.mjs";
 import { koreanDate, topTags } from "../lib/note-format";
 
 const notes = await listNotes();
-// Password-protected notes stay in the list but never take the latest slot.
-const latest = latestOpenNote(notes);
+// The true newest note, whether or not it is password-protected.
+// Password notes show only title (with the lock label), date, tags and link, same as the list.
+const [latest] = notes;
 const tags = topTags(notes);
 const SHOWN = 12;
 ---
@@ -24,7 +24,7 @@ const SHOWN = 12;
           <p class="sec-label">최신</p>
           <h2><a href={latest.href}><NoteTitle note={latest} /></a></h2>
           <p class="meta">{koreanDate(latest.date)}{latest.tags.length > 0 ? ` · ${latest.tags.join(", ")}` : ""}</p>
-          <p class="excerpt">{latest.excerpt}</p>
+          {!latest.passwordRequired && latest.excerpt && <p class="excerpt">{latest.excerpt}</p>}
         </section>
       )
     }
