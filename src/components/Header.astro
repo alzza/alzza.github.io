@@ -1,28 +1,30 @@
 ---
-interface Link {
-  href: string;
-  label: string;
-  accent?: boolean;
-}
-
+// Same nav on every page. The old `links` prop is still accepted so existing pages keep compiling.
 interface Props {
-  links?: Link[];
+  links?: { href: string; label: string; accent?: boolean }[];
+  /** Use the wider column (notes with wide tables and ladders). */
+  wide?: boolean;
 }
 
-const { links = [] } = Astro.props;
+const { wide = false } = Astro.props;
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/notes/", label: "노트" },
+  { href: "/projects/", label: "프로젝트" },
+  { href: "/info/", label: "정보" },
+  { href: "/vehicle/", label: "차량관리" },
+  { href: "https://github.com/alzza", label: "GitHub" },
+];
+const current = (href: string) => href.startsWith("/") && (path === href || path.startsWith(href));
 ---
 
-<header class="bar">
-  <div class="wrap site-head">
-    <a class="brand" href="/"><span class="avatar">A</span>alzza<i>.</i></a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 테마로 전환" aria-pressed="false"></button>
-    <nav class="nav">
-      {links.map((link) => (
-        <a class:list={["btn", { "btn-accent": link.accent }]} href={link.href}>
-          {link.label}
-        </a>
-      ))}
-      <a class="btn" href="/vehicle/">차량관리</a>
+<header class="site-bar">
+  <div class:list={[wide ? "col-wide" : "col", "site-bar-in"]}>
+    <a class="brand plain-link" href="/"><span class="avatar" aria-hidden="true">A</span>alzza<i>.</i></a>
+    <nav aria-label="사이트 메뉴">
+      {nav.map((l) => <a href={l.href} aria-current={current(l.href) ? "page" : undefined}>{l.label}</a>)}
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 테마로 전환" aria-pressed="false"></button>
   </div>
 </header>

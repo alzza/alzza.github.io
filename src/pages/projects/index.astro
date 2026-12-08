@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+
+const projects = [
+  { href: "https://alzza.github.io/l5x-ld-studio/", name: "l5x-ld-studio", kicker: "PLC · L5X", text: "Studio 5000 L5X와 RLL을 브라우저에서 래더로 보여 줍니다. 파일은 밖으로 나가지 않습니다." },
+  { href: "https://alzza.github.io/sc2-conveyor-profiler/", name: "sc2-conveyor-profiler", kicker: "PLC · SC2", text: "Sheet Conveyor 2의 파라미터를 자동으로 맞춥니다. Trend CSV와 시뮬레이션을 지원합니다." },
+  { href: "https://github.com/alzza/t2-can-board", name: "t2-can-board", kicker: "Tesla · CAN", text: "LILYGO T2-CAN에서 Tesla HW3의 CAN 두 줄을 읽는 펌웨어입니다." },
+  { href: "https://github.com/alzza/tesla-can-moniter", name: "tesla-can-moniter", kicker: "Tesla · CAN", text: "테슬라 CAN 신호를 화면에 보여 주는 모니터입니다." },
+  { href: "https://orca-lime.vercel.app", name: "orca_mode_studio", kicker: "포크", text: "reallygood83/orca를 포크한 프로젝트입니다. 데모는 Vercel에서 볼 수 있습니다." },
+];
+---
+
+<Base title="프로젝트 · alzza" description="공개 프로젝트 목록">
+  <Header />
+  <main class="col">
+    <section class="sec">
+      <h1 class="page-title">프로젝트</h1>
+      <p class="page-lede">주로 관심 있는 분야만 올립니다. 페이지가 있으면 사이트로, 없으면 GitHub 저장소로 이동합니다.</p>
+      <a class="codex-reset" id="codex-reset" href="https://codex-resets.com/" hidden rel="noopener noreferrer">
+        <span>Codex 리셋</span> <strong id="codex-reset-when"></strong>
+      </a>
+    </section>
+    <section class="sec">
+      <ul class="proj-list">
+        {
+          projects.map((p) => (
+            <li>
+              <h2><a href={p.href}>{p.name}</a></h2>
+              <p>{p.kicker} · {p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <footer class="site-foot-min">alzza.github.io</footer>
+  </main>
+  <script is:inline src="/codex-reset.js"></script>
+</Base>

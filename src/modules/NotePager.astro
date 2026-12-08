@@ -1,0 +1,27 @@
+---
+// 20/30/50/all controls for /notes/. Behaviour lives in public/note-find.js and note-paging.js.
+interface Props {
+  position?: "top" | "bottom";
+}
+const { position = "top" } = Astro.props;
+---
+
+{
+  position === "top" ? (
+    <div class="pager-bar" data-note-pagination>
+      <label for="note-page-size">한 페이지에</label>
+      <select id="note-page-size" data-note-page-size aria-label="한 페이지에 표시할 글 수">
+        <option value="20" selected>20개</option>
+        <option value="30">30개</option>
+        <option value="50">50개</option>
+        <option value="all">전체</option>
+      </select>
+      <span class="pager-status" data-note-page-status role="status" aria-live="polite"></span>
+    </div>
+  ) : null
+}
+<nav class="pager-nav" data-note-page-nav aria-label="노트 페이지 이동" hidden>
+  <button type="button" data-page-prev>이전</button>
+  <span class="pager-numbers" data-page-numbers></span>
+  <button type="button" data-page-next>다음</button>
+</nav>

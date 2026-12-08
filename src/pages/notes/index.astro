@@ -1,49 +1,33 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
-import ModuleBar from "../../modules/ModuleBar.astro";
-import TagFilter from "../../modules/TagFilter.astro";
-import InsightGrid from "../../modules/InsightGrid.astro";
-import BoardList from "../../modules/BoardList.astro";
-import { allTags, listNotes } from "../../lib/notes";
+import NoteIndex from "../../modules/NoteIndex.astro";
+import NotePager from "../../modules/NotePager.astro";
+import NoteFind from "../../modules/NoteFind.astro";
+import { listNotes } from "../../lib/notes";
+import { topTags } from "../../lib/note-format";
 
 const notes = await listNotes();
-const tags = allTags(notes);
+const tags = topTags(notes, 1, 40);
 ---
 
-<Base title="노트 · alzza" description="태그로 찾고, 카드나 게시판으로 조립하는 노트 목록">
-  <Header links={[{ href: "/", label: "목록" }, { href: "/info/", label: "정보" }]} />
-  <div class="wrap">
-    <section class="hero">
-      <h1>노트</h1>
-      <p>검색과 태그로 글을 찾고, 한 페이지에 20·30·50개 또는 전체를 표시합니다. 카드와 게시판은 아래에서 전환할 수 있습니다.</p>
-      <p class="note-template-link"><a href="/notes/note-format-example.html">새 노트 작성용 공통 포맷 예시 보기 →</a></p>
+<Base title="노트 · alzza" description="지금까지 쓴 노트 전체. 제목이나 주제로 찾을 수 있습니다.">
+  <Header />
+  <main class="col">
+    <section class="sec">
+      <h1 class="page-title">노트</h1>
+      <p class="page-lede">지금까지 쓴 글 {notes.length}개입니다. 최신 글이 위에 있습니다.</p>
     </section>
-    <ModuleBar />
-    <TagFilter tags={tags} />
-    <h2 class="notes-list-title">노트 기록</h2>
-    <div class="note-page-controls" data-note-pagination>
-      <label for="note-page-size">한 페이지에</label>
-      <select id="note-page-size" data-note-page-size aria-label="한 페이지에 표시할 글 수">
-        <option value="20" selected>20개</option>
-        <option value="30">30개</option>
-        <option value="50">50개</option>
-        <option value="all">전체</option>
-      </select>
-      <span class="note-page-status" data-note-page-status role="status" aria-live="polite"></span>
-    </div>
-    <nav class="note-page-nav" data-note-page-nav aria-label="노트 페이지 이동">
-      <button type="button" data-page-prev>이전</button>
-      <span class="note-page-numbers" data-page-numbers></span>
-      <button type="button" data-page-next>다음</button>
-    </nav>
-    <InsightGrid notes={notes} />
-    <BoardList notes={notes} />
-    <nav class="note-page-nav note-page-nav-bottom" data-note-page-nav aria-label="노트 페이지 이동">
-      <button type="button" data-page-prev>이전</button>
-      <span class="note-page-numbers" data-page-numbers></span>
-      <button type="button" data-page-next>다음</button>
-    </nav>
-  </div>
-  <script is:inline src="/notes-kit.js"></script>
+    <section class="sec">
+      <NoteFind tags={tags} total={notes.length} />
+    </section>
+    <section class="sec">
+      <NotePager />
+      <NoteIndex notes={notes} paginate />
+      <NotePager position="bottom" />
+    </section>
+    <footer class="site-foot-min">alzza.github.io</footer>
+  </main>
+  <script is:inline src="/note-paging.js"></script>
+  <script is:inline src="/note-find.js"></script>
 </Base>

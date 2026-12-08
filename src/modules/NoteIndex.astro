@@ -1,0 +1,25 @@
+---
+import type { NoteItem } from "../lib/notes";
+import { haystack, yearMonth } from "../lib/note-format";
+import NoteTitle from "./NoteTitle.astro";
+
+interface Props {
+  notes: NoteItem[];
+  /** Rows shown before a search or topic is chosen. 0 shows all. */
+  limit?: number;
+  /** Page the rows with the 20/30/50/all controls (used on /notes/). */
+  paginate?: boolean;
+}
+const { notes, limit = 0, paginate = false } = Astro.props;
+---
+
+<ul class="note-rows" data-note-rows data-limit={limit} data-paginate={paginate ? "" : undefined}>
+  {
+    notes.map((n) => (
+      <li data-note-item data-tags={n.tags.join(",")} data-hay={haystack(n)}>
+        <time>{yearMonth(n.date)}</time>
+        <a href={n.href}><NoteTitle note={n} /></a>
+      </li>
+    ))
+  }
+</ul>
