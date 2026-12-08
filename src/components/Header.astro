@@ -21,7 +21,7 @@ const current = (href: string) => href.startsWith("/") && (path === href || path
 
 <header class="site-bar">
   <div class:list={[wide ? "col-wide" : "col", "site-bar-in"]}>
-    <a class="brand plain-link" href="/"><span class="avatar" aria-hidden="true">A</span>alzza<i>.</i></a>
+    <a class="brand plain-link" href="/notes/"><span class="avatar" aria-hidden="true">A</span>alzza<i>.</i></a>
     <nav aria-label="사이트 메뉴">
       {nav.map((l) => <a href={l.href} aria-current={current(l.href) ? "page" : undefined}>{l.label}</a>)}
     </nav>

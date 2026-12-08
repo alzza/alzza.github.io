@@ -10,8 +10,6 @@
   var q = root.querySelector("[data-note-q]");
   var status = root.querySelector("[data-note-status]");
   var empty = root.querySelector("[data-note-empty]");
-  var more = document.querySelector("[data-more-link]");
-  var limit = Number(list.getAttribute("data-limit")) || 0;
   var sizeSelect = document.querySelector("[data-note-page-size]");
   var pageStatus = document.querySelector("[data-note-page-status]");
   var navs = Array.prototype.slice.call(document.querySelectorAll("[data-note-page-nav]"));
@@ -65,12 +63,9 @@
       var range = paging.pageRange(hits.length, size, page);
       from = range.start;
       to = range.end;
-    } else if (!filtering && limit) {
-      to = Math.min(limit, hits.length);
     }
     var shown = hits.slice(from, to);
     rows.forEach(function (row) { row.hidden = shown.indexOf(row) === -1; });
-    if (more) more.hidden = filtering || !limit;
     if (empty) empty.hidden = !(filtering && hits.length === 0);
     if (status) {
       status.hidden = !(filtering && hits.length > 0);
