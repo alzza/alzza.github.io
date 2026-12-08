@@ -3,6 +3,10 @@ import starlight from "@astrojs/starlight";
 
 export default defineConfig({
   site: "https://alzza.github.io",
+  // The root is only a redirect to the notes page. Keep it out of the sitemap.
+  redirects: {
+    "/": "/notes/",
+  },
   markdown: {
     shikiConfig: {
       theme: "github-dark",

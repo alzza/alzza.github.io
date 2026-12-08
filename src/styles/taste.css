@@ -107,16 +107,6 @@ h1, h2, h3 { font-weight: 700; }
 }
 .page-lede { margin: 0; color: var(--taste-ink-soft); font-size: 15px; line-height: 1.6; }
 
-/* latest: the one highlighted element (marker + small offset shadow) */
-.latest { padding: 0; }
-.sec.latest { margin-top: 28px; padding: 20px 22px 22px; border: 2px solid var(--taste-line); background: var(--taste-panel); box-shadow: 3px 3px 0 0 var(--taste-line); }
-.sec.latest + .sec { margin-top: 36px; border-top: 0; padding-top: 0; }
-.latest .sec-label { display: inline-block; margin: 0 0 12px; padding: 2px 8px; border: 1.5px solid var(--taste-line); background: var(--taste-accent); color: #000; font-size: 11px; }
-.latest h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; }
-.latest h2 a, .latest h2 a:hover { text-decoration: none; }
-.latest h2 a:hover { background: var(--taste-accent); }
-.latest .excerpt { margin: 10px 0 0; color: var(--taste-ink-soft); font-size: 15px; line-height: 1.6; }
-
 /* rows: mono date, 1px hairlines, yellow on hover */
 .note-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--taste-hair); }
 .note-rows li { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: baseline; padding: 8px 6px; border-bottom: 1px solid var(--taste-hair); line-height: 1.5; }
@@ -128,7 +118,6 @@ h1, h2, h3 { font-weight: 700; }
 .note-rows a { font-weight: 600; text-decoration: none; }
 .note-rows a:hover { background: none; text-decoration: underline; }
 [data-theme="dark"] .note-rows li:hover a { color: #000; text-decoration-color: #000; }
-.more-link { margin: 18px 0 0; font-weight: 700; }
 .note-lock { margin-inline-end: 0.3em; white-space: nowrap; }
 
 /* pager: 20/30/50/all on /notes/ */
@@ -141,6 +130,9 @@ h1, h2, h3 { font-weight: 700; }
 .pager-nav button { min-width: 34px; padding: 3px 10px; border: 1.5px solid var(--taste-line); border-radius: 0; background: none; color: var(--taste-ink); font: 700 12px/1.5 var(--taste-mono); cursor: pointer; }
 .pager-nav button:hover:not(:disabled), .pager-nav button[aria-current="page"] { background: var(--taste-accent); color: #000; }
 .pager-nav button:disabled { opacity: 0.4; cursor: default; }
+
+/* small 최신 label on the newest note row */
+.latest-mark { display: inline-block; margin-inline-start: 0.5em; padding: 0 6px; border: 1.5px solid var(--taste-line); background: var(--taste-accent); color: #000; font: 700 11px/1.6 var(--taste-mono); vertical-align: 1px; }
 
 /* find: boxed search, chips */
 .find-q {
@@ -213,5 +205,4 @@ a.codex-reset strong { font-size: inherit; }
   .site-bar .theme-toggle { order: 2; }
   .site-bar nav { order: 3; flex: 0 0 100%; }
   .note-rows li { grid-template-columns: 1fr; gap: 0; }
-  .sec.latest { padding: 16px 16px 18px; }
 }
