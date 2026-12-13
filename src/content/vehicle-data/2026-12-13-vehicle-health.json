@@ -1,12 +1,12 @@
 {
   "title": "차량관리 주간 리포트 · 2026-12-13",
   "date": "2026-12-14",
-  "excerpt": "주행 242.3 km(20회), 충전 72.92 kWh·실질 약 6,851원(28.3원/km), 효율 155.0 Wh/km. 휘발유 환산 65.3 km/L.",
+  "excerpt": "주행 242.3 km(20회), 충전 72.82 kWh·실질 약 6,842원(28.2원/km), 효율 155.0 Wh/km. 휘발유 환산 65.3 km/L.",
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "risk_level": "normal",
   "distance_km": 242.3,
-  "charging_kwh": 72.92,
+  "charging_kwh": 72.82,
   "capacity_kwh": 55.71,
   "degradation_percent": -4.3,
   "monthly_summary": [
@@ -345,18 +345,18 @@
     "충전비용",
     "효율"
   ],
-  "observation_note": "이번 주는 주행 303.5→242.3 km(20회), 평균 속도 약 43.9 km/h, 효율은 146.9→155.0 Wh/km였습니다. 주차 중 소모는 하루 약 7.1%였습니다. 충전은 집 1회와 회사 1회였고 급속충전·슈퍼차저는 없었습니다. 실질 충전비는 약 6,851원(28.3원/km)이며 회사 충전은 미터값이 없어 추정했습니다. 180 kW 이상 구간은 1회(최고 194 kW)였습니다. 월별 추정 가용용량 중앙값은 11월 55.8 kWh, 12월(진행 중, 3회) 55.71 kWh로 추세만 관찰합니다.",
+  "observation_note": "이번 주는 주행 303.5→242.3 km(20회), 평균 속도 약 43.9 km/h, 효율은 146.9→155.0 Wh/km였습니다. 주차 중 소모는 하루 약 7.1%였습니다. 충전은 집 1회와 회사 1회였고 급속충전·슈퍼차저는 없었습니다. 실질 충전비는 약 6,842원(28.2원/km)이며 회사 충전은 미터값이 없어 추정했습니다. 180 kW 이상 구간은 1회(최고 194 kW)였습니다. 월별 추정 가용용량 중앙값은 11월 55.8 kWh, 12월(진행 중, 3회) 55.71 kWh로 추세만 관찰합니다.",
   "week_compare": {
     "prior_week_end": "2026-12-06",
     "distance_km_delta": -61.2,
-    "charging_kwh_delta": 4.27,
+    "charging_kwh_delta": 4.17,
     "capacity_kwh_delta": null,
     "events_180_delta": 1,
     "events_per_1000km_delta": 4.1,
     "max_discharge_power_kw_delta": 69,
     "wh_per_km_delta": 8.1,
     "drive_count_delta": -7,
-    "cost_krw_delta": 483
+    "cost_krw_delta": 474
   },
   "report_version": "2026-11-11.4",
   "drive_summary": {
@@ -381,9 +381,9 @@
       "home_gross_krw": 6250,
       "home_card_points_krw": 2500,
       "home_cost_krw": 3750,
-      "work_kwh": 35.04,
-      "work_discount_krw": 7237,
-      "work_cost_krw": 3101,
+      "work_kwh": 34.94,
+      "work_discount_krw": 7215,
+      "work_cost_krw": 3092,
       "fast_kwh": 0,
       "fast_gross_krw": 0,
       "fast_card_points_krw": 0,
@@ -393,10 +393,10 @@
       "super_credit_used_krw": 0,
       "super_cost_krw": 0,
       "other_ac_kwh": 0,
-      "total_kwh": 72.92,
-      "total_cost_krw": 6851,
+      "total_kwh": 72.82,
+      "total_cost_krw": 6842,
       "green_points_krw": 2500,
-      "cost_per_km_krw": 28.3
+      "cost_per_km_krw": 28.2
     },
     "months": [
       {
@@ -428,9 +428,9 @@
         "home_gross_krw": 6250,
         "home_card_points_krw": 2500,
         "home_cost_krw": 3750,
-        "work_kwh": 75.81,
-        "work_discount_krw": 15656,
-        "work_cost_krw": 6709,
+        "work_kwh": 75.71,
+        "work_discount_krw": 15634,
+        "work_cost_krw": 6700,
         "fast_kwh": 0,
         "fast_gross_krw": 0,
         "fast_card_points_krw": 0,
@@ -440,8 +440,8 @@
         "super_credit_used_krw": 0,
         "super_cost_krw": 0,
         "other_ac_kwh": 0,
-        "total_kwh": 113.69,
-        "total_cost_krw": 10459,
+        "total_kwh": 113.59,
+        "total_cost_krw": 10450,
         "green_points_krw": 2500,
         "month": "2026-12",
         "work_discount_cap_krw": 30000,
@@ -580,17 +580,17 @@
     ]
   },
   "gasoline_equivalent": {
-    "gasoline_price_krw_per_l": 1845.92,
-    "price_date": "2026-12-13",
+    "gasoline_price_krw_per_l": 1844.90,
+    "price_date": "2026-12-14",
     "price_source": "오피넷 전국 평균 보통휘발유",
     "reference_km_per_l": 12,
     "week": {
       "distance_km": 242.3,
-      "charging_cost_krw": 6851,
+      "charging_cost_krw": 6842,
       "km_per_l_equiv": 65.3,
       "l_per_100km_equiv": 1.53,
-      "gasoline_car_cost_krw": 37272,
-      "savings_krw": 30421
+      "gasoline_car_cost_krw": 37252,
+      "savings_krw": 30409
     },
     "month": {
       "month": "2026-11",
@@ -598,8 +598,8 @@
       "charging_cost_krw": 27316,
       "km_per_l_equiv": 79.0,
       "l_per_100km_equiv": 1.27,
-      "gasoline_car_cost_krw": 179839,
-      "savings_krw": 152523
+      "gasoline_car_cost_krw": 179739,
+      "savings_krw": 152423
     }
   }
 }
