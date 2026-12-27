@@ -1,11 +1,11 @@
 {
   "title": "차량관리 주간 리포트 · 2026-12-27",
   "date": "2026-12-27",
-  "excerpt": "12월 27일 17:40 KST경까지 집계한 중간 리포트입니다. 주행 426.3 km(27회), 충전 120.83 kWh·실질 약 8,135원(19.1원/km), 효율 167.3 Wh/km. 휘발유 환산 94.7 km/L.",
+  "excerpt": "주행 449.6 km(28회), 충전 120.83 kWh·실질 약 8,135원(18.1원/km), 효율 168.0 Wh/km. 휘발유 환산 99.8 km/L.",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
   "risk_level": "normal",
-  "distance_km": 426.3,
+  "distance_km": 449.6,
   "charging_kwh": 120.83,
   "capacity_kwh": 56.73,
   "degradation_percent": -2.5,
@@ -138,7 +138,7 @@
     },
     {
       "date": "2026-12-27",
-      "distance_km": 0.0,
+      "distance_km": 23.2,
       "charging_kwh": 0.0
     }
   ],
@@ -224,8 +224,8 @@
     "max_discharge_power_kw": 218,
     "avg_peak_power_speed_kmh": 87.0,
     "max_peak_power_speed_kmh": 87,
-    "covered_distance_km": 426.3,
-    "events_per_1000km": 2.3,
+    "covered_distance_km": 449.6,
+    "events_per_1000km": 2.2,
     "data_quality": "available"
   },
   "acceleration_trend": [
@@ -334,8 +334,8 @@
       "events_200kw": 1,
       "avg_peak_power_speed_kmh": 89.8,
       "max_peak_power_speed_kmh": 100,
-      "covered_distance_km": 1158.4,
-      "events_per_1000km": 3.5
+      "covered_distance_km": 1181.6,
+      "events_per_1000km": 3.4
     }
   ],
   "tags": [
@@ -345,33 +345,33 @@
     "충전비용",
     "효율"
   ],
-  "observation_note": "이 리포트는 2026-12-27 17:40 KST경까지 기록된 종료 세션을 집계한 중간 리포트이며, 당시 진행 중이던 주행은 제외했습니다. 주행거리는 지난주 231.5 km에서 426.3 km로 늘었고(27회), 평균 속도는 약 48.4 km/h였습니다. 효율은 165.4→167.3 Wh/km였고, 주차 중 소모는 하루 약 7.8%였습니다. 충전은 회사 2회, 급속충전 1회, 슈퍼차저 2회였으며 집 충전은 없었습니다. 실질 충전비는 약 8,135원(19.1원/km)으로 지난주 4,324원보다 3,811원 늘었습니다. 슈퍼차저 요금 14,448원(추정)은 전액 테슬라 크레딧으로 충당했습니다. 12월 삼성 iD EV 카드 할인(추정): 회사 충전 4회의 할인 전 금액은 약 42,893원이며, 70% 할인액은 30,025원으로 계산되어 월 한도 30,000원을 모두 사용했습니다. 남은 할인 한도는 0원이고, 회사 충전 실질 부담액은 약 12,893원입니다. 12월 회사 충전기 검침값과 삼성카드 결제 내역이 없어 TeslaMate 사용량 × 1.019 × 295원/kWh로 추정했습니다. 계산상 한도를 25원 초과한 수준이므로 실제 결제 내역에 따라 소액의 할인 한도가 남을 수 있습니다. 180 kW 이상 연속 구간은 1회였고 최고 출력은 218 kW였습니다. 월별 추정 가용용량 중앙값은 11월 55.8 kWh, 12월(진행 중, 8회) 56.73 kWh로 추세만 관찰합니다.",
+  "observation_note": "2026-12-21부터 2026-12-27까지 28회에 걸쳐 449.6 km를 주행했습니다. 지난주 231.5 km보다 218.1 km 늘었고, 평균 속도는 약 48.7 km/h, 최고 속도는 145 km/h였습니다. 효율은 165.4 Wh/km에서 168.0 Wh/km로 2.6 Wh/km 높아졌고, 주차 중 소모는 하루 약 7.8%였습니다. 충전은 회사 2회, 급속충전 1회, 슈퍼차저 2회였으며 집 충전은 없었습니다. 충전량은 120.83 kWh입니다. 실질 충전비는 약 8,135원(18.1원/km)으로 지난주 4,324원보다 3,811원 늘었습니다. 슈퍼차저 요금 14,448원(추정)은 전액 테슬라 크레딧으로 충당했고, 확인된 크레딧 잔액은 99,249원입니다. 12월 삼성 iD EV 카드 할인은 월 한도 30,000원을 모두 사용한 것으로 추정합니다. 회사 충전은 검침값이 없어 TeslaMate 사용량 × 1.019 × 295원/kWh로 추정했습니다. 180 kW 이상 연속 구간은 1회였고 최고 출력은 218 kW였습니다. 월별 추정 가용용량 중앙값은 11월 55.8 kWh, 12월(진행 중, 8회) 56.73 kWh로 추세만 관찰합니다.",
   "week_compare": {
     "prior_week_end": "2026-12-20",
-    "distance_km_delta": 194.8,
+    "distance_km_delta": 218.1,
     "charging_kwh_delta": 77.15,
     "capacity_kwh_delta": null,
     "events_180_delta": -1,
-    "events_per_1000km_delta": -6.3,
+    "events_per_1000km_delta": -6.4,
     "max_discharge_power_kw_delta": 20,
-    "wh_per_km_delta": 1.9,
-    "drive_count_delta": 8,
+    "wh_per_km_delta": 2.6,
+    "drive_count_delta": 9,
     "cost_krw_delta": 3811
   },
   "report_version": "2026-11-11.4",
   "drive_summary": {
-    "distance_km": 426.3,
-    "drive_count": 27,
-    "drive_time_min": 528,
-    "avg_speed_kmh": 48.4,
-    "max_speed_kmh": 129,
+    "distance_km": 449.6,
+    "drive_count": 28,
+    "drive_time_min": 554,
+    "avg_speed_kmh": 48.7,
+    "max_speed_kmh": 145,
     "longest_drive_km": 91.7,
     "longest_drive_date": "2026-12-26"
   },
   "lifetime_totals": {
     "as_of": "2026-12-27",
-    "odometer_km": 55369.0,
-    "drive_count": 4519,
+    "odometer_km": 55392.2,
+    "drive_count": 4520,
     "charge_count": 517,
     "charged_kwh": 12531.3
   },
@@ -396,7 +396,7 @@
       "total_kwh": 120.83,
       "total_cost_krw": 8135,
       "green_points_krw": 1295,
-      "cost_per_km_krw": 19.1
+      "cost_per_km_krw": 18.1
     },
     "months": [
       {
@@ -459,7 +459,7 @@
       "green_card_points_cap_krw_per_month": 20000,
       "supercharger_krw_per_kwh": 339
     },
-    "note": "12월 삼성 iD EV 카드 할인(추정): 회사 충전 4회의 할인 전 금액은 약 42,893원이며, 70% 할인액은 30,025원으로 계산되어 월 한도 30,000원을 모두 사용했습니다. 남은 할인 한도는 0원이고, 회사 충전 실질 부담액은 약 12,893원입니다. 12월 회사 충전기 검침값과 삼성카드 결제 내역이 없어 TeslaMate 사용량 × 1.019 × 295원/kWh로 추정했습니다. 계산상 한도를 25원 초과한 수준이므로 실제 결제 내역에 따라 소액의 할인 한도가 남을 수 있습니다. 테슬라 크레딧 잔액은 2026-11-11 잔액에서 이후 슈퍼차저 사용액을 차감한 계산값입니다. 슈퍼차저는 charge_energy_used × 339원/kWh로 추정하고, 테슬라 크레딧을 먼저 차감한 뒤 남은 금액만 현금 부담으로 봅니다. 2026-11-11 이전 슈퍼차저 세션은 현재 잔액에서 소급 차감하지 않습니다. 슈퍼차저에는 그린카드 적립을 적용하지 않습니다. 집과 급속충전은 충전량(charge_energy_added) 기준 추정이라 실제 결제액은 5~10% 더 나올 수 있습니다. 회사는 삼성 iD EV 카드 70% 결제일할인(월 3만원 한도), 집과 급속충전은 롯데 어디로든 그린카드 X LOCA 에코머니 40% 적립(집+급속 합산 월 2만 포인트 한도, 충전 순서대로 적용)을 실질 비용에서 뺐습니다. 두 카드 모두 전월실적 60만원 이상을 가정했고, 충전요금이 아파트 관리비에 포함돼 청구되면 적립되지 않습니다.",
+    "note": "12월 삼성 iD EV 카드 할인(추정): 회사 충전 4회의 할인 전 금액은 약 42,893원이며, 70% 할인액은 30,025원으로 계산되어 월 한도 30,000원을 모두 사용했습니다. 남은 할인 한도는 0원이고, 회사 충전 실질 부담액은 약 12,893원입니다. 12월 회사 충전기 검침값과 삼성카드 결제 내역이 없어 TeslaMate 사용량 × 1.019 × 295원/kWh로 추정했습니다. 계산상 한도를 25원 초과한 수준이므로 실제 결제 내역에 따라 소액의 할인 한도가 남을 수 있습니다. 테슬라 크레딧 잔액은 2026-12-28에 확인한 99,249원입니다. 슈퍼차저 사용액은 charge_energy_used × 339원/kWh 추정이며, 실제 차감액과 차이가 있을 수 있습니다. 슈퍼차저는 charge_energy_used × 339원/kWh로 추정하고, 테슬라 크레딧을 먼저 차감한 뒤 남은 금액만 현금 부담으로 봅니다. 2026-11-11 이전 슈퍼차저 세션은 현재 잔액에서 소급 차감하지 않습니다. 슈퍼차저에는 그린카드 적립을 적용하지 않습니다. 집과 급속충전은 충전량(charge_energy_added) 기준 추정이라 실제 결제액은 5~10% 더 나올 수 있습니다. 회사는 삼성 iD EV 카드 70% 결제일할인(월 3만원 한도), 집과 급속충전은 롯데 어디로든 그린카드 X LOCA 에코머니 40% 적립(집+급속 합산 월 2만 포인트 한도, 충전 순서대로 적용)을 실질 비용에서 뺐습니다. 두 카드 모두 전월실적 60만원 이상을 가정했고, 충전요금이 아파트 관리비에 포함돼 청구되면 적립되지 않습니다.",
     "monthly_history": [
       {
         "month": "2026-09",
@@ -488,13 +488,13 @@
       "fast": "롯데 어디로든 그린카드 X LOCA (에코머니 40% 적립)",
       "supercharger": "테슬라 계정 (크레딧 선차감)"
     },
-    "tesla_credit_balance_krw": 98700,
-    "tesla_credit_as_of": "2026-12-27"
+    "tesla_credit_balance_krw": 99249,
+    "tesla_credit_as_of": "2026-12-28"
   },
   "efficiency": {
-    "wh_per_km": 167.3,
+    "wh_per_km": 168.0,
     "prior_wh_per_km": 165.4,
-    "wh_per_km_delta": 1.9,
+    "wh_per_km_delta": 2.6,
     "parked_drain_pct_per_day": 7.8,
     "prior_parked_drain_pct_per_day": 6.9,
     "method": "정격 주행가능거리 사용량 × 차량 효율 ÷ 주행거리, 주차 소모는 2시간 이상·충전 없는 주차 구간 기준"
@@ -547,8 +547,12 @@
     "method": "종료된 충전 세션 중 SOC 상승 30%p 이상만 사용, 용량=충전량÷ΔSOC×100의 월 중앙값. 직전 분기는 7~9월 월 중앙값의 중앙값. 추정 지표이며 원인을 단정하지 않습니다."
   },
   "vehicle_info": {
-    "software_version": "2026.44.25.2",
+    "software_version": "2026.44.25.4",
     "update_history": [
+      {
+        "version": "2026.44.25.4",
+        "date": "2026-12-27"
+      },
       {
         "version": "2026.44.25.2",
         "date": "2026-12-25"
@@ -588,17 +592,17 @@
     ]
   },
   "gasoline_equivalent": {
-    "gasoline_price_krw_per_l": 1806.45,
-    "price_date": "2026-12-26",
+    "gasoline_price_krw_per_l": 1806.19,
+    "price_date": "2026-12-27",
     "price_source": "오피넷 전국 평균 보통휘발유",
     "reference_km_per_l": 12,
     "week": {
-      "distance_km": 426.3,
+      "distance_km": 449.6,
       "charging_cost_krw": 8135,
-      "km_per_l_equiv": 94.7,
-      "l_per_100km_equiv": 1.06,
-      "gasoline_car_cost_krw": 64174,
-      "savings_krw": 56039
+      "km_per_l_equiv": 99.8,
+      "l_per_100km_equiv": 1.0,
+      "gasoline_car_cost_krw": 67668,
+      "savings_krw": 59533
     },
     "month": {
       "month": "2026-11",
@@ -606,8 +610,8 @@
       "charging_cost_krw": 27316,
       "km_per_l_equiv": 77.3,
       "l_per_100km_equiv": 1.29,
-      "gasoline_car_cost_krw": 175993,
-      "savings_krw": 148677
+      "gasoline_car_cost_krw": 175968,
+      "savings_krw": 148652
     }
   }
 }
